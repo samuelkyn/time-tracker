@@ -1,0 +1,19 @@
+# User data & local state (never commit personal data or API keys)
+data/
+server.log
+.env
+.env.*
+*.key
+
+# macOS
+.DS_Store
+Thumbs.db
+
+# Editor / agent caches
+.gemini/
+.impeccable/
+node_modules/
+
+# Build artifacts (uploaded via GitHub Releases)
+Time Tracker.app/
+*.zip
