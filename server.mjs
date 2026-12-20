@@ -60,9 +60,38 @@ function readJsonFile(filePath, fallback) {
   }
 }
 
+function writeFileAtomic(filePath, content) {
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tmpPath, content, 'utf8');
+  fs.renameSync(tmpPath, filePath);
+}
+
+function maybeWriteDailyBackup(stateJsonStr) {
+  try {
+    const backupDir = path.join(DATA_DIR, 'backups');
+    if (!fs.existsSync(backupDir)) fs.mkdirSync(backupDir, { recursive: true });
+    const d = new Date();
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const backupPath = path.join(backupDir, `entries-${iso}.json`);
+    if (!fs.existsSync(backupPath)) {
+      writeFileAtomic(backupPath, stateJsonStr);
+      // Keep only the 7 most recent daily backups
+      const files = fs.readdirSync(backupDir)
+        .filter((f) => /^entries-\d{4}-\d{2}-\d{2}\.json$/.test(f))
+        .sort();
+      while (files.length > 7) {
+        const oldest = files.shift();
+        try { fs.unlinkSync(path.join(backupDir, oldest)); } catch {}
+      }
+    }
+  } catch {}
+}
+
 function writeJsonFile(filePath, data) {
   ensureDataDir();
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf8');
+  writeFileAtomic(filePath, JSON.stringify(data, null, 2) + '\n');
 }
 
 function readBody(req) {
@@ -140,7 +169,7 @@ function writeCsv(state) {
   }
 
   const csv = [header.join(','), ...rows.map((r) => r.map(escapeCsv).join(','))].join('\n') + '\n';
-  fs.writeFileSync(CSV_FILE, csv, 'utf8');
+  writeFileAtomic(CSV_FILE, csv);
 }
 
 function readState() {
@@ -167,7 +196,9 @@ function saveState(state) {
     active: state.active ?? null,
     entries: Array.isArray(state.entries) ? state.entries : [],
   };
-  fs.writeFileSync(JSON_FILE, JSON.stringify(normalized, null, 2) + '\n', 'utf8');
+  const jsonStr = JSON.stringify(normalized, null, 2) + '\n';
+  writeFileAtomic(JSON_FILE, jsonStr);
+  maybeWriteDailyBackup(jsonStr);
   writeCsv(normalized);
   return normalized;
 }

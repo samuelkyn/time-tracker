@@ -24,6 +24,21 @@
 
     * { box-sizing: border-box; }
 
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      overscroll-behavior-x: none;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    #focus-music-popover::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
     body {
       margin: 0;
       font-family: var(--font);
@@ -920,6 +935,21 @@
 
     * { box-sizing: border-box; }
 
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+      overscroll-behavior-x: none;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    #focus-music-popover::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
     body {
       background:
         radial-gradient(900px 420px at 15% -10%, rgba(196, 241, 53, 0.12), transparent 60%),
@@ -1304,8 +1334,8 @@
     }
     .heatmap-grid {
       display: grid;
-      grid-template-columns: repeat(26, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 6px;
       margin-top: 12px;
     }
     .hm-cell {
@@ -1470,7 +1500,7 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 16px;
-      padding: 10px 4px 26px;
+      padding: 28px 4px 26px;
       color: #ffffff;
     }
     .hero-sub {
@@ -1652,7 +1682,7 @@
       letter-spacing: -0.02em;
     }
     .hero-banner.compact {
-      padding: 4px 4px 14px !important;
+      padding: 16px 4px 14px !important;
     }
     .hero-banner.compact .hero-title { font-size: 22px !important; }
     .hero-banner.compact .hero-cta-row,
@@ -1683,7 +1713,7 @@
       .hero-title { font-size: 26px; }
       .insights-grid { grid-template-columns: 1fr 1fr !important; }
       .activity-grid { grid-template-columns: 1fr !important; }
-      .heatmap-grid { grid-template-columns: repeat(13, 1fr) !important; }
+      .heatmap-grid { grid-template-columns: repeat(10, 1fr) !important; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -2259,11 +2289,6 @@
       <div>
         <h1 id="hero-greeting" class="hero-title">Welcome Back!</h1>
       </div>
-      <div class="hero-glass-card">
-        <div id="hero-live-pill" class="hero-live-pill"><span class="hero-live-dot"></span><span id="hero-live-text">Idle</span></div>
-        <div class="hero-glass-label">Today Focus</div>
-        <div class="hero-glass-val" id="hero-today-val">00:00:00</div>
-      </div>
     </div>
 
     <div id="view-tracker">
@@ -2399,7 +2424,7 @@
 
       <div class="heatmap-card">
         <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted);">
-          <span>Focus Consistency (Last 6 Months)</span>
+          <span>Focus Consistency (Last 30 Days)</span>
           <span style="font-size:11px;">Less · <span style="color:#84cc16;">●</span> More</span>
         </div>
         <div id="heatmap-grid" class="heatmap-grid"></div>
@@ -2461,8 +2486,16 @@
 
       <div class="settings-card">
         <h3>Projects</h3>
-        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-          <input id="new-proj-name" class="form-input" placeholder="Project name" style="flex:1; min-width:160px;" />
+        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; align-items:center;">
+          <input id="new-proj-name" class="form-input" placeholder="Project name" style="flex:1; min-width:140px;" />
+          <input id="new-proj-favicon" class="form-input" placeholder="Site or favicon URL (optional)" style="flex:1; min-width:165px;" />
+          <input id="new-proj-favicon-file" type="file" accept="image/*,.ico,.svg" style="display:none;" />
+          <button id="new-proj-favicon-upload" class="btn-ghost" type="button" title="Upload image or favicon" style="white-space:nowrap; display:inline-flex; align-items:center; gap:5px;">
+            <span id="new-proj-favicon-preview" style="display:inline-flex; align-items:center;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </span>
+            <span>Icon</span>
+          </button>
           <input id="new-proj-color" class="form-input" type="color" value="#03a9f4" style="width:46px; padding:2px;" />
           <button id="add-proj-btn" class="btn-ghost" type="button">+ Add</button>
         </div>
@@ -2485,15 +2518,12 @@
         <h3>Export &amp; Import</h3>
         <p style="margin:4px 0 12px 0;font-size:12px;color:var(--muted);">Export your tracked time, activity reports, or restore a full JSON backup from one place.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button id="export-btn" class="btn-csv" type="button">Export Entries CSV</button>
-          <button id="export-activity-btn" class="btn-csv" type="button">Export Activity CSV</button>
-          <button id="export-md-btn" class="btn-csv" type="button">Export Activity MD</button>
+          <button id="export-btn" class="btn-ghost" type="button">Export Entries CSV</button>
+          <button id="export-activity-btn" class="btn-ghost" type="button">Export Activity CSV</button>
+          <button id="export-md-btn" class="btn-ghost" type="button">Export Activity MD</button>
           <button id="export-json-btn" class="btn-ghost" type="button">Export JSON</button>
           <button id="import-json-btn" class="btn-ghost" type="button">Import JSON</button>
           <input id="import-json-input" type="file" accept=".json,application/json" style="display:none" />
-          <button id="gh-export-backup" class="btn-csv" type="button">Export Backup (JSON)</button>
-          <button id="gh-import-trigger" class="btn-csv" type="button">Import Backup (JSON)</button>
-          <input id="gh-import-backup" type="file" accept="application/json,.json" style="display:none;" />
         </div>
       </div>
 
@@ -2655,10 +2685,114 @@
     let editingTaskId = null;
     let editingProjectId = null;
     let editingTagsId = null;
+    const expandedTaskGroups = new Set();
     let categories = { apps: {}, sites: {} };
     let showAllSites = false;
 
     const topTagCell = document.getElementById('top-tag-cell');
+
+    function readProjectIconFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) return resolve('');
+        const isSvgOrIco = /svg|icon/i.test(file.type || '') || /\.(svg|ico)$/i.test(file.name || '');
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read image'));
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          if (isSvgOrIco && dataUrl.length <= 60000) return resolve(dataUrl);
+          const img = new Image();
+          img.onerror = () => resolve(dataUrl.length <= 80000 ? dataUrl : '');
+          img.onload = () => {
+            try {
+              const maxSize = 64;
+              const scale = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
+              const w = Math.max(16, Math.round((img.width || maxSize) * scale));
+              const h = Math.max(16, Math.round((img.height || maxSize) * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/png'));
+            } catch {
+              resolve(dataUrl.length <= 80000 ? dataUrl : '');
+            }
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function resolveProjectFaviconUrl(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return '';
+      if (val.startsWith('data:image/')) return val;
+      if (/^https?:\/\//i.test(val) && (/\.(png|ico|svg|jpe?g|webp)(\?.*)?$/i.test(val) || val.includes('s2/favicons'))) {
+        return val;
+      }
+      const cleaned = val.replace(/^https?:\/\//i, '').replace(/\/.*$/, '').replace(/:\d+$/, '').trim();
+      if (!cleaned || !cleaned.includes('.')) return '';
+      return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(cleaned)}&sz=32`;
+    }
+
+    function getProjectMeta(name) {
+      const target = String(name || '').trim();
+      const list = (window.__appSettings && Array.isArray(window.__appSettings.projects)) ? window.__appSettings.projects : [];
+      const found = list.find((p) => p && typeof p === 'object' && String(p.name || '').trim() === target);
+      return {
+        name: target,
+        color: (found && found.color) ? found.color : '#149c89',
+        favicon: (found && found.favicon) ? String(found.favicon).trim() : '',
+      };
+    }
+
+    function createProjectIconNode(meta, size = 14) {
+      const favUrl = resolveProjectFaviconUrl(meta && meta.favicon);
+      if (favUrl) {
+        const img = document.createElement('img');
+        img.src = favUrl;
+        img.alt = '';
+        img.width = size;
+        img.height = size;
+        img.loading = 'lazy';
+        img.style.cssText = `width:${size}px;height:${size}px;border-radius:4px;object-fit:cover;flex-shrink:0;display:inline-block;`;
+        img.onerror = () => {
+          const dot = document.createElement('span');
+          dot.className = 'tt-dropdown-dot';
+          dot.style.cssText = `width:${Math.min(10, size)}px;height:${Math.min(10, size)}px;border-radius:999px;background:${(meta && meta.color) || '#149c89'};display:inline-block;flex-shrink:0;`;
+          img.replaceWith(dot);
+        };
+        return img;
+      }
+      const dot = document.createElement('span');
+      dot.className = 'tt-dropdown-dot';
+      dot.style.cssText = `width:8px;height:8px;border-radius:999px;background:${(meta && meta.color) || '#149c89'};display:inline-block;flex-shrink:0;`;
+      return dot;
+    }
+
+    function fillProjectPill(el, name) {
+      const meta = getProjectMeta(name);
+      el.innerHTML = '';
+      el.style.display = 'inline-flex';
+      el.style.alignItems = 'center';
+      el.style.gap = '6px';
+      if (resolveProjectFaviconUrl(meta.favicon)) {
+        el.appendChild(createProjectIconNode(meta, 13));
+      }
+      const txt = document.createElement('span');
+      txt.textContent = meta.name;
+      el.appendChild(txt);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     function parseTags(str) {
       return String(str || '').split(',').map((t) => t.trim()).filter(Boolean);
@@ -2671,7 +2805,7 @@
         wrap.type = 'button';
         wrap.className = 'icon-btn tags-inline';
         wrap.title = 'Edit tags';
-        wrap.innerHTML = currentTags.map((t) => `<span class="tag-pill">#${t}</span>`).join('');
+        wrap.innerHTML = currentTags.map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('');
         wrap.onclick = () => showTopTagsInput();
         topTagCell.appendChild(wrap);
       } else {
@@ -2685,79 +2819,56 @@
       }
     }
 
-    function showTopTagsInput() {
-      const existingPop = document.getElementById('top-tag-popover');
-      if (existingPop) { existingPop.remove(); return; }
-
+    function getAllKnownTags() {
       const allTags = new Set();
-      (currentTags || []).forEach(t => allTags.add(t));
+      (currentTags || []).forEach(t => t && allTags.add(t));
+      if (typeof state !== 'undefined' && state.active && Array.isArray(state.active.tags)) {
+        state.active.tags.forEach(t => t && allTags.add(t));
+      }
       if (typeof state !== 'undefined' && Array.isArray(state.entries)) {
         state.entries.forEach(e => (e.tags || []).forEach(t => t && allTags.add(t)));
       }
       if (typeof state !== 'undefined' && state.tagColors) {
         Object.keys(state.tagColors).forEach(t => t && allTags.add(t));
       }
+      if (window.__appSettings && window.__appSettings.tagColors) {
+        Object.keys(window.__appSettings.tagColors).forEach(t => t && allTags.add(t));
+      }
       document.querySelectorAll('#tags-datalist option').forEach(o => { if (o.value) allTags.add(o.value); });
+      return allTags;
+    }
 
-      topTagCell.style.position = 'relative';
+    function openTagSelectorPopover({ anchorEl, getSelected, onUpdate }) {
+      const existingPop = document.getElementById('active-tag-popover');
+      const existingProj = document.getElementById('active-project-popover');
+      if (existingProj) existingProj.remove();
+      if (existingPop) {
+        const wasSame = existingPop.dataset.anchorId === (anchorEl.dataset.popAnchorId || '');
+        existingPop.remove();
+        if (wasSame) return;
+      }
+
+      const anchorId = anchorEl.dataset.popAnchorId || ('pop-' + Math.random().toString(36).slice(2, 8));
+      anchorEl.dataset.popAnchorId = anchorId;
+
+      const allTags = getAllKnownTags();
+      (getSelected() || []).forEach(t => t && allTags.add(t));
+
       const pop = document.createElement('div');
-      pop.id = 'top-tag-popover';
-      pop.style.cssText = 'position:absolute;top:calc(100% + 10px);right:0;min-width:240px;background:var(--surface,#fff);color:var(--text,#0f2b27);border:1px solid var(--border,rgba(0,55,52,0.14));border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.16);padding:10px;z-index:1200;';
+      pop.id = 'active-tag-popover';
+      pop.dataset.anchorId = anchorId;
+      pop.className = 'tt-dropdown';
+      pop.addEventListener('mousedown', (ev) => ev.stopPropagation());
+      pop.addEventListener('click', (ev) => ev.stopPropagation());
 
-      const search = document.createElement('input');
-      search.type = 'text';
-      search.placeholder = 'Search or create tag...';
-      search.style.cssText = 'width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--border,rgba(0,55,52,0.18));background:var(--surface,#fff);color:var(--text,#0f2b27);font-size:12px;outline:none;margin-bottom:8px;';
-
-      const list = document.createElement('div');
-      list.style.cssText = 'max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;';
-
-      const renderList = () => {
-        const q = search.value.trim().toLowerCase();
-        const items = Array.from(allTags).filter(t => !q || t.toLowerCase().includes(q)).sort();
-        list.innerHTML = '';
-        if (q && !items.some(t => t.toLowerCase() === q)) {
-          const addBtn = document.createElement('button');
-          addBtn.type = 'button';
-          addBtn.style.cssText = 'width:100%;text-align:left;padding:7px 9px;border-radius:8px;border:1px dashed #003734;background:rgba(66,254,186,0.16);color:#003734;font-size:12px;font-weight:600;cursor:pointer;';
-          addBtn.textContent = `+ Create "#${search.value.trim()}"`;
-          addBtn.onclick = () => {
-            const nt = search.value.trim();
-            if (nt && !currentTags.includes(nt)) { currentTags.push(nt); allTags.add(nt); }
-            search.value = '';
-            renderTopTags();
-            renderList();
-            showTopTagsInput();
-          };
-          list.appendChild(addBtn);
+      const getTagColor = (tag) => {
+        if (window.__appSettings && window.__appSettings.tagColors && window.__appSettings.tagColors[tag]) {
+          return window.__appSettings.tagColors[tag];
         }
-        if (items.length === 0 && !q) {
-          const empty = document.createElement('div');
-          empty.style.cssText = 'padding:8px;font-size:12px;color:var(--muted,#6b7c79);text-align:center;';
-          empty.textContent = 'Type a tag name above to create one.';
-          list.appendChild(empty);
-          return;
+        if (typeof state !== 'undefined' && state.tagColors && state.tagColors[tag]) {
+          return state.tagColors[tag];
         }
-        items.forEach(tag => {
-          const active = currentTags.includes(tag);
-          const row = document.createElement('button');
-          row.type = 'button';
-          row.style.cssText = `width:100%;display:flex;align-items:center;justify-content:space-between;padding:7px 9px;border-radius:8px;border:1px solid ${active ? '#003734' : 'transparent'};background:${active ? 'rgba(0,55,52,0.08)' : 'transparent'};color:var(--text,#0f2b27);font-size:12px;cursor:pointer;`;
-          const dotColor = (typeof state !== 'undefined' && state.tagColors && state.tagColors[tag]) ? state.tagColors[tag] : '#003734';
-          row.innerHTML = `<span style="display:inline-flex;align-items:center;gap:7px;"><span style="width:8px;height:8px;border-radius:999px;background:${dotColor};display:inline-block;"></span><span>#${tag}</span></span><span style="font-weight:700;color:#003734;">${active ? '✓' : ''}</span>`;
-          row.onclick = (ev) => {
-            ev.stopPropagation();
-            if (currentTags.includes(tag)) currentTags = currentTags.filter(t => t !== tag);
-            else currentTags.push(tag);
-            const stillOpen = document.getElementById('top-tag-popover');
-            renderTopTags();
-            if (stillOpen) {
-              topTagCell.appendChild(stillOpen);
-              renderList();
-            }
-          };
-          list.appendChild(row);
-        });
+        return '#8b5cf6';
       };
 
       const close = () => {
@@ -2765,34 +2876,284 @@
         document.removeEventListener('mousedown', onOutside);
       };
       const onOutside = (ev) => {
-        if (!pop.contains(ev.target) && !topTagCell.contains(ev.target)) close();
+        if (!pop.contains(ev.target) && !anchorEl.contains(ev.target)) close();
       };
 
-      search.addEventListener('input', renderList);
-      search.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          const nt = search.value.trim();
-          if (nt) {
-            if (!currentTags.includes(nt)) currentTags.push(nt);
-            allTags.add(nt);
-            search.value = '';
-            renderTopTags();
-            topTagCell.appendChild(pop);
-            renderList();
-          } else {
-            close();
-          }
-        }
-        if (e.key === 'Escape') close();
-      });
+      let creating = false;
 
-      pop.appendChild(search);
-      pop.appendChild(list);
-      topTagCell.appendChild(pop);
-      renderList();
-      search.focus();
+      const renderPop = () => {
+        const selected = getSelected() || [];
+        const items = Array.from(allTags).sort();
+        pop.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'tt-dropdown-title';
+        header.textContent = 'Tags';
+        pop.appendChild(header);
+
+        const list = document.createElement('div');
+        list.style.cssText = 'max-height:210px;overflow-y:auto;';
+        if (items.length === 0) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'padding:8px 10px;font-size:12px;color:var(--muted);';
+          empty.textContent = 'No tags yet';
+          list.appendChild(empty);
+        } else {
+          items.forEach(tag => {
+            const active = selected.includes(tag);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tt-dropdown-item';
+            btn.style.justifyContent = 'space-between';
+            const left = document.createElement('span');
+            left.style.cssText = 'display:inline-flex;align-items:center;gap:8px;min-width:0;';
+            const dot = document.createElement('span');
+            dot.className = 'tt-dropdown-dot';
+            dot.style.background = getTagColor(tag);
+            const txt = document.createElement('span');
+            txt.textContent = tag;
+            left.appendChild(dot);
+            left.appendChild(txt);
+            const check = document.createElement('span');
+            check.style.cssText = 'font-weight:700;color:#003734;font-size:12px;';
+            check.textContent = active ? '✓' : '';
+            btn.appendChild(left);
+            btn.appendChild(check);
+            btn.onclick = async (ev) => {
+              ev.stopPropagation();
+              const cur = getSelected() || [];
+              const next = cur.includes(tag) ? cur.filter(t => t !== tag) : [...cur, tag];
+              await onUpdate(next, pop);
+              renderPop();
+            };
+            list.appendChild(btn);
+          });
+        }
+        pop.appendChild(list);
+
+        if (creating) {
+          const inpWrap = document.createElement('div');
+          inpWrap.style.cssText = 'border-top:1px solid rgba(16,18,20,0.07);margin-top:4px;padding-top:6px;';
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.placeholder = 'New tag name...';
+          inp.style.cssText = 'width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:1px solid var(--border,rgba(0,55,52,0.18));background:var(--surface,#fff);color:var(--text,#0f2b27);font-size:12px;outline:none;';
+          inp.addEventListener('keydown', async (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const nt = inp.value.trim().replace(/^#/, '');
+              if (nt) {
+                allTags.add(nt);
+                const cur = getSelected() || [];
+                const next = cur.includes(nt) ? cur : [...cur, nt];
+                creating = false;
+                await onUpdate(next, pop);
+                renderPop();
+              } else {
+                creating = false;
+                renderPop();
+              }
+            }
+            if (e.key === 'Escape') { creating = false; renderPop(); }
+          });
+          inpWrap.appendChild(inp);
+          pop.appendChild(inpWrap);
+          setTimeout(() => inp.focus(), 0);
+        } else {
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'tt-dropdown-item';
+          addBtn.style.cssText = 'border-top:1px solid rgba(16,18,20,0.07);margin-top:4px;padding-top:8px;color:var(--muted);';
+          addBtn.textContent = '+ New tag...';
+          addBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            creating = true;
+            renderPop();
+          };
+          pop.appendChild(addBtn);
+        }
+      };
+
+      const rect = anchorEl.getBoundingClientRect();
+      pop.style.top = `${rect.bottom + 8}px`;
+      pop.style.left = `${Math.max(12, Math.min(rect.left, window.innerWidth - 230))}px`;
+      document.body.appendChild(pop);
+      renderPop();
       setTimeout(() => document.addEventListener('mousedown', onOutside), 0);
+    }
+
+    function getAllKnownProjects() {
+      const map = new Map();
+      if (window.__appSettings && Array.isArray(window.__appSettings.projects)) {
+        window.__appSettings.projects.forEach(p => {
+          const name = typeof p === 'string' ? p : (p && p.name ? p.name : '');
+          const color = (p && p.color) ? p.color : '#149c89';
+          if (name) map.set(name, color);
+        });
+      }
+      if (currentProject && !map.has(currentProject)) map.set(currentProject, '#149c89');
+      if (typeof state !== 'undefined' && state.active && state.active.project && !map.has(state.active.project)) {
+        map.set(state.active.project, '#149c89');
+      }
+      if (typeof state !== 'undefined' && Array.isArray(state.entries)) {
+        state.entries.forEach(e => { if (e.project && !map.has(e.project)) map.set(e.project, '#149c89'); });
+      }
+      document.querySelectorAll('#projects-datalist option').forEach(o => { if (o.value && !map.has(o.value)) map.set(o.value, '#149c89'); });
+      return map;
+    }
+
+    function openProjectSelectorPopover({ anchorEl, currentVal, onSelect }) {
+      const existingPop = document.getElementById('active-project-popover');
+      const existingTag = document.getElementById('active-tag-popover');
+      if (existingTag) existingTag.remove();
+      if (existingPop) {
+        const wasSame = existingPop.dataset.anchorId === (anchorEl.dataset.popAnchorId || '');
+        existingPop.remove();
+        if (wasSame) return;
+      }
+
+      const anchorId = anchorEl.dataset.popAnchorId || ('pop-' + Math.random().toString(36).slice(2, 8));
+      anchorEl.dataset.popAnchorId = anchorId;
+
+      const projMap = getAllKnownProjects();
+      if (currentVal && !projMap.has(currentVal)) projMap.set(currentVal, '#149c89');
+
+      const pop = document.createElement('div');
+      pop.id = 'active-project-popover';
+      pop.dataset.anchorId = anchorId;
+      pop.className = 'tt-dropdown';
+      pop.addEventListener('mousedown', (ev) => ev.stopPropagation());
+      pop.addEventListener('click', (ev) => ev.stopPropagation());
+
+      const close = () => {
+        pop.remove();
+        document.removeEventListener('mousedown', onOutside);
+      };
+      const onOutside = (ev) => {
+        if (!pop.contains(ev.target) && !anchorEl.contains(ev.target)) close();
+      };
+
+      let creating = false;
+
+      const renderPop = () => {
+        const entries = Array.from(projMap.entries());
+        pop.innerHTML = '';
+
+        const header = document.createElement('div');
+        header.className = 'tt-dropdown-title';
+        header.textContent = 'Projects';
+        pop.appendChild(header);
+
+        const list = document.createElement('div');
+        list.style.cssText = 'max-height:210px;overflow-y:auto;';
+        if (entries.length === 0) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'padding:8px 10px;font-size:12px;color:var(--muted);';
+          empty.textContent = 'No projects yet';
+          list.appendChild(empty);
+        } else {
+          entries.forEach(([proj, color]) => {
+            const active = currentVal === proj;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tt-dropdown-item';
+            btn.style.justifyContent = 'space-between';
+            const left = document.createElement('span');
+            left.style.cssText = 'display:inline-flex;align-items:center;gap:8px;min-width:0;';
+            left.appendChild(createProjectIconNode(getProjectMeta(proj), 14));
+            const txt = document.createElement('span');
+            txt.textContent = proj;
+            left.appendChild(txt);
+            const check = document.createElement('span');
+            check.style.cssText = 'font-weight:700;color:#003734;font-size:12px;';
+            check.textContent = active ? '✓' : '';
+            btn.appendChild(left);
+            btn.appendChild(check);
+            btn.onclick = async (ev) => {
+              ev.stopPropagation();
+              close();
+              await onSelect(proj);
+            };
+            list.appendChild(btn);
+          });
+        }
+        pop.appendChild(list);
+
+        if (currentVal) {
+          const clearBtn = document.createElement('button');
+          clearBtn.type = 'button';
+          clearBtn.className = 'tt-dropdown-item';
+          clearBtn.style.cssText = 'color:var(--muted);font-size:12px;';
+          clearBtn.textContent = '× Remove project';
+          clearBtn.onclick = async (ev) => {
+            ev.stopPropagation();
+            close();
+            await onSelect('');
+          };
+          pop.appendChild(clearBtn);
+        }
+
+        if (creating) {
+          const inpWrap = document.createElement('div');
+          inpWrap.style.cssText = 'border-top:1px solid rgba(16,18,20,0.07);margin-top:4px;padding-top:6px;';
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.placeholder = 'New project name...';
+          inp.style.cssText = 'width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:1px solid var(--border,rgba(0,55,52,0.18));background:var(--surface,#fff);color:var(--text,#0f2b27);font-size:12px;outline:none;';
+          inp.addEventListener('keydown', async (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const np = inp.value.trim();
+              if (np) {
+                close();
+                await onSelect(np);
+              } else {
+                creating = false;
+                renderPop();
+              }
+            }
+            if (e.key === 'Escape') { creating = false; renderPop(); }
+          });
+          inpWrap.appendChild(inp);
+          pop.appendChild(inpWrap);
+          setTimeout(() => inp.focus(), 0);
+        } else {
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'tt-dropdown-item';
+          addBtn.style.cssText = 'border-top:1px solid rgba(16,18,20,0.07);margin-top:4px;padding-top:8px;color:var(--muted);';
+          addBtn.textContent = '+ New project...';
+          addBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            creating = true;
+            renderPop();
+          };
+          pop.appendChild(addBtn);
+        }
+      };
+
+      const rect = anchorEl.getBoundingClientRect();
+      pop.style.top = `${rect.bottom + 8}px`;
+      pop.style.left = `${Math.max(12, Math.min(rect.left, window.innerWidth - 230))}px`;
+      document.body.appendChild(pop);
+      renderPop();
+      setTimeout(() => document.addEventListener('mousedown', onOutside), 0);
+    }
+
+    function showTopTagsInput() {
+      openTagSelectorPopover({
+        anchorEl: topTagCell,
+        getSelected: () => currentTags,
+        onUpdate: async (nextTags, pop) => {
+          currentTags = nextTags;
+          if (state && state.active) {
+            state.active.tags = [...currentTags];
+            await persist();
+          }
+          renderTopTags();
+          if (pop && !topTagCell.contains(pop)) topTagCell.appendChild(pop);
+        }
+      });
     }
 
     function uid() {
@@ -2858,7 +3219,7 @@
         const pill = document.createElement('button');
         pill.type = 'button';
         pill.className = 'project-pill';
-        pill.textContent = currentProject;
+        fillProjectPill(pill, currentProject);
         pill.title = 'Click to edit project';
         pill.onclick = () => showTopProjectInput();
         topProjectCell.appendChild(pill);
@@ -2906,19 +3267,28 @@
       startTick();
     }
 
-    async function persist() {
+    let _persistChain = Promise.resolve();
+    let _persistDirty = false;
+    function persist() {
+      _persistDirty = true;
       saveStatus.textContent = 'Saving...';
-      try {
-        const res = await fetch('/api/state', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(state),
-        });
-        if (!res.ok) throw new Error('Save failed');
-        saveStatus.textContent = 'Saved to data/entries.csv';
-      } catch {
-        saveStatus.textContent = 'Error saving locally';
-      }
+      _persistChain = _persistChain.then(async () => {
+        if (!_persistDirty) return;
+        _persistDirty = false;
+        const snapshot = JSON.stringify(state);
+        try {
+          const res = await fetch('/api/state', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: snapshot,
+          });
+          if (!res.ok) throw new Error('Save failed');
+          saveStatus.textContent = 'Saved to data/entries.csv';
+        } catch {
+          saveStatus.textContent = 'Error saving locally';
+        }
+      });
+      return _persistChain;
     }
 
     function syncFormWithActive() {
@@ -2985,16 +3355,55 @@
       taskInput.value = '';
       currentProject = '';
       currentTags = [];
+      if (typeof window.__stopPomodoroFromTracker === 'function') {
+        window.__stopPomodoroFromTracker();
+      }
       syncFormWithActive();
       render();
       await persist();
     }
 
+    let _undoToastTimer = null;
+    function showUndoToast(label, removedEntries) {
+      let toast = document.getElementById('tt-undo-toast');
+      if (toast) toast.remove();
+      if (_undoToastTimer) clearTimeout(_undoToastTimer);
+
+      toast = document.createElement('div');
+      toast.id = 'tt-undo-toast';
+      toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f2b27;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.28);display:flex;align-items:center;gap:12px;font-size:13px;z-index:9999;border:1px solid rgba(66,254,186,0.25);';
+      const msg = document.createElement('span');
+      msg.textContent = label;
+      const undoBtn = document.createElement('button');
+      undoBtn.type = 'button';
+      undoBtn.textContent = 'Undo';
+      undoBtn.style.cssText = 'background:#42FEBA;color:#003734;border:none;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;';
+      undoBtn.onclick = async () => {
+        if (_undoToastTimer) clearTimeout(_undoToastTimer);
+        const existingIds = new Set(state.entries.map((e) => e.id));
+        removedEntries.forEach((e) => {
+          if (!existingIds.has(e.id)) state.entries.push(e);
+        });
+        state.entries.sort((a, b) => b.start - a.start);
+        toast.remove();
+        render();
+        await persist();
+      };
+      toast.appendChild(msg);
+      toast.appendChild(undoBtn);
+      document.body.appendChild(toast);
+      _undoToastTimer = setTimeout(() => { toast.remove(); }, 5500);
+    }
+
     async function deleteEntry(id) {
+      const removed = state.entries.filter((e) => e.id === id);
       state.entries = state.entries.filter((e) => e.id !== id);
       openMenuId = null;
       render();
       await persist();
+      if (removed.length > 0) {
+        showUndoToast(`Deleted "${removed[0].task}"`, removed);
+      }
     }
 
     async function renameEntry(item) {
@@ -3051,9 +3460,12 @@
         header.innerHTML = `<span>${label}</span><div class="day-total"><span>Total:</span><strong>${formatHMS(dayMs)}</strong></div>`;
         card.appendChild(header);
 
-        for (const item of items) {
+        const buildEntryRow = (item, isSub = false) => {
           const row = document.createElement('div');
-          row.className = 'entry-row';
+          row.className = isSub ? 'entry-row entry-sub-row' : 'entry-row';
+          if (isSub) {
+            row.style.cssText = 'background:rgba(0,55,52,0.025);padding-left:28px;border-left:2px solid rgba(0,55,52,0.18);';
+          }
 
           const taskCell = document.createElement('div');
           taskCell.className = 'entry-task-cell';
@@ -3089,84 +3501,84 @@
             taskCell.appendChild(name);
           }
 
-          if (editingProjectId === item.id) {
-            const pInput = document.createElement('input');
-            pInput.type = 'text';
-            pInput.className = 'project-input-inline';
-            pInput.placeholder = 'Project name';
-            pInput.value = item.project || '';
-            const commitProj = async () => {
-              const target = state.entries.find((e) => e.id === item.id);
-              if (target) {
-                target.project = pInput.value.trim();
+          const projWrap = document.createElement('span');
+          projWrap.style.cssText = 'position:relative;display:inline-flex;align-items:center;';
+          const openRowProjPop = (ev) => {
+            ev.stopPropagation();
+            openProjectSelectorPopover({
+              anchorEl: projWrap,
+              currentVal: item.project || '',
+              onSelect: async (nextProj) => {
+                const target = state.entries.find((e) => e.id === item.id);
+                if (target) target.project = nextProj;
+                render();
+                await persist();
               }
-              editingProjectId = null;
-              render();
-              await persist();
-            };
-            pInput.addEventListener('blur', commitProj);
-            pInput.addEventListener('keydown', (e) => {
-              if (e.key === 'Enter') { e.preventDefault(); commitProj(); }
-              if (e.key === 'Escape') { editingProjectId = null; render(); }
             });
-            taskCell.appendChild(pInput);
-            setTimeout(() => pInput.focus(), 0);
-          } else if (item.project) {
+          };
+          if (item.project) {
             const pill = document.createElement('button');
             pill.type = 'button';
             pill.className = 'project-pill';
-            pill.textContent = item.project;
-            pill.onclick = () => setEntryProject(item);
-            taskCell.appendChild(pill);
+            fillProjectPill(pill, item.project);
+            pill.onclick = openRowProjPop;
+            projWrap.appendChild(pill);
           } else {
             const projBtn = document.createElement('button');
             projBtn.type = 'button';
             projBtn.className = 'btn-project';
             projBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Project</span>`;
-            projBtn.onclick = () => setEntryProject(item);
-            taskCell.appendChild(projBtn);
+            projBtn.onclick = openRowProjPop;
+            projWrap.appendChild(projBtn);
           }
+          taskCell.appendChild(projWrap);
 
           const tagCell = document.createElement('div');
           tagCell.className = 'entry-cell hide-sm';
-          if (editingTagsId === item.id) {
-            const tInput = document.createElement('input');
-            tInput.type = 'text';
-            tInput.className = 'project-input-inline';
-            tInput.style.width = '130px';
-            tInput.placeholder = 'tag1, tag2';
-            tInput.value = Array.isArray(item.tags) ? item.tags.join(', ') : '';
-            const commitTags = async () => {
-              const target = state.entries.find((e) => e.id === item.id);
-              if (target) {
-                target.tags = parseTags(tInput.value);
+          const openRowTagPop = (ev) => {
+            ev.stopPropagation();
+            openTagSelectorPopover({
+              anchorEl: tagCell,
+              getSelected: () => {
+                const target = state.entries.find((e) => e.id === item.id);
+                return (target && Array.isArray(target.tags)) ? target.tags : [];
+              },
+              onUpdate: async (nextTags) => {
+                const target = state.entries.find((e) => e.id === item.id);
+                if (target) {
+                  target.tags = nextTags;
+                  await persist();
+                }
+                const trigger = tagCell.querySelector('.row-tag-trigger');
+                if (trigger) {
+                  if (nextTags.length > 0) {
+                    trigger.className = 'icon-btn tags-inline row-tag-trigger';
+                    trigger.title = 'Edit tags';
+                    trigger.innerHTML = nextTags.map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('');
+                  } else {
+                    trigger.className = 'icon-btn row-tag-trigger';
+                    trigger.title = 'Add tags';
+                    trigger.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>`;
+                  }
+                }
               }
-              editingTagsId = null;
-              render();
-              await persist();
-            };
-            tInput.addEventListener('blur', commitTags);
-            tInput.addEventListener('keydown', (e) => {
-              if (e.key === 'Enter') { e.preventDefault(); commitTags(); }
-              if (e.key === 'Escape') { editingTagsId = null; render(); }
             });
-            tagCell.appendChild(tInput);
-            setTimeout(() => tInput.focus(), 0);
-          } else if (Array.isArray(item.tags) && item.tags.length > 0) {
+          };
+          if (Array.isArray(item.tags) && item.tags.length > 0) {
             const wrap = document.createElement('button');
             wrap.type = 'button';
-            wrap.className = 'icon-btn tags-inline';
+            wrap.className = 'icon-btn tags-inline row-tag-trigger';
             wrap.title = 'Edit tags';
-            wrap.innerHTML = item.tags.map((t) => `<span class="tag-pill">#${t}</span>`).join('');
-            wrap.onclick = () => { editingTagsId = item.id; render(); };
+            wrap.innerHTML = item.tags.map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('');
+            wrap.onclick = openRowTagPop;
             tagCell.appendChild(wrap);
           } else {
             const tBtn = document.createElement('button');
             tBtn.type = 'button';
-            tBtn.className = 'icon-btn';
+            tBtn.className = 'icon-btn row-tag-trigger';
             tBtn.title = 'Add tags';
             tBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>`;
-            tBtn.onclick = () => { editingTagsId = item.id; render(); };
+            tBtn.onclick = openRowTagPop;
             tagCell.appendChild(tBtn);
           }
 
@@ -3175,6 +3587,57 @@
           const range = document.createElement('span');
           range.className = 'entry-range';
           range.textContent = `${formatClock(item.start)}  -  ${formatClock(item.end)}`;
+          range.title = 'Click to edit start/end time';
+          range.style.cursor = 'pointer';
+          range.onclick = (ev) => {
+            ev.stopPropagation();
+            if (rangeCell.querySelector('input')) return;
+            const toHHMM = (ms) => {
+              const d = new Date(ms);
+              return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+            };
+            const sInp = document.createElement('input');
+            sInp.type = 'time';
+            sInp.value = toHHMM(item.start);
+            sInp.style.cssText = 'font-size:11px;padding:2px 4px;border-radius:6px;border:1px solid var(--border,rgba(0,55,52,0.25));background:var(--surface,#fff);color:var(--text,#0f2b27);';
+            const sep = document.createElement('span');
+            sep.textContent = '–';
+            sep.style.margin = '0 4px';
+            const eInp = document.createElement('input');
+            eInp.type = 'time';
+            eInp.value = toHHMM(item.end);
+            eInp.style.cssText = sInp.style.cssText;
+            const commit = async () => {
+              const target = state.entries.find((e) => e.id === item.id);
+              if (target && sInp.value && eInp.value) {
+                const [sh, sm] = sInp.value.split(':').map(Number);
+                const [eh, em] = eInp.value.split(':').map(Number);
+                const sDate = new Date(target.start);
+                sDate.setHours(sh, sm, 0, 0);
+                const eDate = new Date(target.end);
+                eDate.setHours(eh, em, 0, 0);
+                if (eDate.getTime() > sDate.getTime()) {
+                  target.start = sDate.getTime();
+                  target.end = eDate.getTime();
+                  await persist();
+                }
+              }
+              render();
+            };
+            const onKey = (e) => {
+              if (e.key === 'Enter') { e.preventDefault(); commit(); }
+              if (e.key === 'Escape') render();
+            };
+            sInp.addEventListener('keydown', onKey);
+            eInp.addEventListener('keydown', onKey);
+            eInp.addEventListener('blur', () => setTimeout(() => { if (!rangeCell.contains(document.activeElement)) commit(); }, 50));
+            sInp.addEventListener('blur', () => setTimeout(() => { if (!rangeCell.contains(document.activeElement)) commit(); }, 50));
+            rangeCell.innerHTML = '';
+            rangeCell.appendChild(sInp);
+            rangeCell.appendChild(sep);
+            rangeCell.appendChild(eInp);
+            sInp.focus();
+          };
           rangeCell.appendChild(range);
 
           const calCell = document.createElement('div');
@@ -3236,7 +3699,240 @@
           row.appendChild(durCell);
           row.appendChild(playCell);
           row.appendChild(menuCell);
-          card.appendChild(row);
+          return row;
+        };
+
+        // Group same-title tasks within the same day as expandable sub-entries
+        const taskGroups = new Map();
+        for (const item of items) {
+          const tKey = (item.task || '').trim().toLowerCase();
+          if (!taskGroups.has(tKey)) taskGroups.set(tKey, []);
+          taskGroups.get(tKey).push(item);
+        }
+
+        for (const [tKey, groupItems] of taskGroups.entries()) {
+          if (groupItems.length === 1) {
+            card.appendChild(buildEntryRow(groupItems[0], false));
+            continue;
+          }
+
+          const groupKey = `${label}||${tKey}`;
+          const isExpanded = expandedTaskGroups.has(groupKey);
+          const lead = groupItems[0];
+          const groupMs = groupItems.reduce((acc, e) => acc + Math.max(0, e.end - e.start), 0);
+          const minStart = Math.min(...groupItems.map((e) => e.start));
+          const maxEnd = Math.max(...groupItems.map((e) => e.end));
+          const mergedTags = Array.from(new Set(groupItems.flatMap((e) => Array.isArray(e.tags) ? e.tags : [])));
+
+          const parentRow = document.createElement('div');
+          parentRow.className = 'entry-row entry-group-row';
+
+          const taskCell = document.createElement('div');
+          taskCell.className = 'entry-task-cell';
+
+          const toggleBtn = document.createElement('button');
+          toggleBtn.type = 'button';
+          toggleBtn.title = isExpanded ? 'Collapse sessions' : 'Expand sessions';
+          toggleBtn.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:26px;height:22px;padding:0 7px;margin-right:8px;border-radius:6px;border:1px solid var(--border,rgba(0,55,52,0.22));background:rgba(0,55,52,0.06);color:var(--text,#0f2b27);font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0;';
+          toggleBtn.innerHTML = `<span>${groupItems.length}</span><span style="font-size:9px;opacity:0.7;">${isExpanded ? '▾' : '▸'}</span>`;
+          toggleBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            if (expandedTaskGroups.has(groupKey)) expandedTaskGroups.delete(groupKey);
+            else expandedTaskGroups.add(groupKey);
+            render();
+          };
+          taskCell.appendChild(toggleBtn);
+
+          if (editingTaskId === `group:${groupKey}`) {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'project-input-inline';
+            input.style.width = '220px';
+            input.value = lead.task;
+            const commitGroupRename = async () => {
+              const nextTitle = input.value.trim() || lead.task;
+              const ids = new Set(groupItems.map((gi) => gi.id));
+              state.entries.forEach((e) => { if (ids.has(e.id)) e.task = nextTitle; });
+              editingTaskId = null;
+              render();
+              await persist();
+            };
+            input.addEventListener('blur', commitGroupRename);
+            input.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') { e.preventDefault(); commitGroupRename(); }
+              if (e.key === 'Escape') { editingTaskId = null; render(); }
+            });
+            taskCell.appendChild(input);
+            setTimeout(() => input.focus(), 0);
+          } else {
+            const name = document.createElement('span');
+            name.className = 'entry-task-name';
+            name.textContent = lead.task;
+            name.style.cursor = 'pointer';
+            name.onclick = toggleBtn.onclick;
+            taskCell.appendChild(name);
+          }
+
+          const grpProjWrap = document.createElement('span');
+          grpProjWrap.style.cssText = 'position:relative;display:inline-flex;align-items:center;';
+          const openGrpProjPop = (ev) => {
+            ev.stopPropagation();
+            openProjectSelectorPopover({
+              anchorEl: grpProjWrap,
+              currentVal: lead.project || '',
+              onSelect: async (nextProj) => {
+                groupItems.forEach((gi) => {
+                  const target = state.entries.find((e) => e.id === gi.id);
+                  if (target) target.project = nextProj;
+                });
+                render();
+                await persist();
+              }
+            });
+          };
+          if (lead.project) {
+            const pill = document.createElement('button');
+            pill.type = 'button';
+            pill.className = 'project-pill';
+            fillProjectPill(pill, lead.project);
+            pill.onclick = openGrpProjPop;
+            grpProjWrap.appendChild(pill);
+          } else {
+            const projBtn = document.createElement('button');
+            projBtn.type = 'button';
+            projBtn.className = 'btn-project';
+            projBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Project</span>`;
+            projBtn.onclick = openGrpProjPop;
+            grpProjWrap.appendChild(projBtn);
+          }
+          taskCell.appendChild(grpProjWrap);
+
+          const tagCell = document.createElement('div');
+          tagCell.className = 'entry-cell hide-sm';
+          const openGroupTagPop = (ev) => {
+            ev.stopPropagation();
+            openTagSelectorPopover({
+              anchorEl: tagCell,
+              getSelected: () => Array.from(new Set(groupItems.flatMap((e) => Array.isArray(e.tags) ? e.tags : []))),
+              onUpdate: async (nextTags) => {
+                groupItems.forEach((gi) => {
+                  const target = state.entries.find((e) => e.id === gi.id);
+                  if (target) target.tags = [...nextTags];
+                });
+                await persist();
+                render();
+              }
+            });
+          };
+          if (mergedTags.length > 0) {
+            const wrap = document.createElement('button');
+            wrap.type = 'button';
+            wrap.className = 'icon-btn tags-inline';
+            wrap.title = 'Edit tags';
+            wrap.innerHTML = mergedTags.map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('');
+            wrap.onclick = openGroupTagPop;
+            tagCell.appendChild(wrap);
+          } else {
+            const tBtn = document.createElement('button');
+            tBtn.type = 'button';
+            tBtn.className = 'icon-btn';
+            tBtn.title = 'Add tags';
+            tBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>`;
+            tBtn.onclick = openGroupTagPop;
+            tagCell.appendChild(tBtn);
+          }
+
+          const rangeCell = document.createElement('div');
+          rangeCell.className = 'entry-cell with-divider hide-sm';
+          const range = document.createElement('span');
+          range.className = 'entry-range';
+          range.textContent = `${formatClock(minStart)}  -  ${formatClock(maxEnd)}`;
+          rangeCell.appendChild(range);
+
+          const calCell = document.createElement('div');
+          calCell.className = 'entry-cell hide-sm';
+          calCell.innerHTML = `<span class="icon-btn" style="cursor:default;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>`;
+
+          const durCell = document.createElement('div');
+          durCell.className = 'entry-cell';
+          const dur = document.createElement('span');
+          dur.className = 'entry-duration';
+          dur.textContent = formatHMS(groupMs);
+          durCell.appendChild(dur);
+
+          const playCell = document.createElement('div');
+          playCell.className = 'entry-cell with-divider';
+          const playBtn = document.createElement('button');
+          playBtn.className = 'icon-btn';
+          playBtn.type = 'button';
+          playBtn.title = 'Continue task';
+          playBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+          playBtn.onclick = () => startTask(lead.task, lead.project, mergedTags);
+          playCell.appendChild(playBtn);
+
+          const menuCell = document.createElement('div');
+          menuCell.className = 'entry-cell with-divider menu-wrap';
+          const groupMenuKey = `group:${groupKey}`;
+          const menuBtn = document.createElement('button');
+          menuBtn.className = 'icon-btn';
+          menuBtn.type = 'button';
+          menuBtn.title = 'More';
+          menuBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>`;
+          menuBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            openMenuId = openMenuId === groupMenuKey ? null : groupMenuKey;
+            render();
+          };
+          menuCell.appendChild(menuBtn);
+
+          if (openMenuId === groupMenuKey) {
+            const dd = document.createElement('div');
+            dd.className = 'menu-dropdown';
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.textContent = 'Rename';
+            editBtn.onclick = (ev) => {
+              ev.stopPropagation();
+              openMenuId = null;
+              editingTaskId = groupMenuKey;
+              render();
+            };
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'danger';
+            delBtn.textContent = 'Delete';
+            delBtn.onclick = async (ev) => {
+              ev.stopPropagation();
+              const ids = new Set(groupItems.map((gi) => gi.id));
+              const removed = state.entries.filter((e) => ids.has(e.id));
+              state.entries = state.entries.filter((e) => !ids.has(e.id));
+              openMenuId = null;
+              expandedTaskGroups.delete(groupKey);
+              render();
+              await persist();
+              if (removed.length > 0) {
+                showUndoToast(`Deleted ${removed.length} sessions of "${lead.task}"`, removed);
+              }
+            };
+            dd.appendChild(editBtn);
+            dd.appendChild(delBtn);
+            menuCell.appendChild(dd);
+          }
+
+          parentRow.appendChild(taskCell);
+          parentRow.appendChild(tagCell);
+          parentRow.appendChild(rangeCell);
+          parentRow.appendChild(calCell);
+          parentRow.appendChild(durCell);
+          parentRow.appendChild(playCell);
+          parentRow.appendChild(menuCell);
+          card.appendChild(parentRow);
+
+          if (isExpanded) {
+            for (const subItem of groupItems) {
+              card.appendChild(buildEntryRow(subItem, true));
+            }
+          }
         }
 
         historyEl.appendChild(card);
@@ -3705,6 +4401,15 @@
       const projectsList = document.getElementById('projects-list');
 
       let appSettings = { dailyGoalHours: 6, idleTimeoutSeconds: 300, ignoredApps: ['Time Tracker'], darkMode: false, projects: [], tagColors: {} };
+      window.__appSettings = appSettings;
+      window.__syncDailyGoalHours = (hours) => {
+        const val = Math.max(0.5, Math.min(24, Number(hours) || 6));
+        appSettings.dailyGoalHours = val;
+        window.__appSettings = appSettings;
+        if (setGoalHours) setGoalHours.value = val;
+        updateGoalBar();
+        if (typeof updateHeroToday === 'function') updateHeroToday();
+      };
       let selectedActDate = todayISO();
       let selectedPeriod = 'day';
       let resetConfirmArmed = false;
@@ -3730,6 +4435,13 @@
           appSettings = await r.json();
         } catch {}
         applyDarkMode(appSettings.darkMode);
+        try {
+          const p = JSON.parse(localStorage.getItem('tt_user_profile_v1') || '{}');
+          if (p && p.dailyGoalHours && (!appSettings.dailyGoalHours || appSettings.dailyGoalHours === 6) && Number(p.dailyGoalHours) !== 6) {
+            appSettings.dailyGoalHours = Number(p.dailyGoalHours);
+          }
+        } catch {}
+        window.__appSettings = appSettings;
         if (setGoalHours) setGoalHours.value = appSettings.dailyGoalHours || 6;
         if (setIdleMins) setIdleMins.value = Math.round((appSettings.idleTimeoutSeconds ?? 300) / 60);
         if (setIgnoredApps) setIgnoredApps.value = (appSettings.ignoredApps || []).join(', ');
@@ -3874,6 +4586,7 @@
             applyTagColorsToHistory();
           };
           chip.appendChild(colorInp);
+          chip.appendChild(favBtn);
           chip.appendChild(lbl);
           chip.appendChild(del);
           list.appendChild(chip);
@@ -3995,12 +4708,16 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'tt-dropdown-item';
-          const dot = document.createElement('span');
-          dot.className = 'tt-dropdown-dot';
-          dot.style.background = color || '#149c89';
+          if (title === 'Projects' && typeof createProjectIconNode === 'function' && typeof getProjectMeta === 'function') {
+            btn.appendChild(createProjectIconNode(getProjectMeta(label), 14));
+          } else {
+            const dot = document.createElement('span');
+            dot.className = 'tt-dropdown-dot';
+            dot.style.background = color || '#149c89';
+            btn.appendChild(dot);
+          }
           const txt = document.createElement('span');
           txt.textContent = label;
-          btn.appendChild(dot);
           btn.appendChild(txt);
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -4109,18 +4826,18 @@
         if (!projectsList) return;
         const map = new Map();
         (appSettings.projects || []).forEach((p) => {
-          if (p && p.name) map.set(p.name.trim(), p.color || '#149c89');
+          if (p && p.name) map.set(p.name.trim(), { color: p.color || '#149c89', favicon: p.favicon || '' });
         });
         (state.entries || []).forEach((e) => {
           const n = (e.project || '').trim();
-          if (n && !map.has(n)) map.set(n, '#149c89');
+          if (n && !map.has(n)) map.set(n, { color: '#149c89', favicon: '' });
         });
         if (state.active && state.active.project) {
           const n = state.active.project.trim();
-          if (n && !map.has(n)) map.set(n, '#149c89');
+          if (n && !map.has(n)) map.set(n, { color: '#149c89', favicon: '' });
         }
 
-        const projs = Array.from(map.entries()).map(([name, color]) => ({ name, color }));
+        const projs = Array.from(map.entries()).map(([name, meta]) => ({ name, color: meta.color, favicon: meta.favicon }));
         if (!projs.length) {
           projectsList.innerHTML = '<span class="save-badge">No projects saved yet.</span>';
           return;
@@ -4139,9 +4856,136 @@
             if (!Array.isArray(appSettings.projects)) appSettings.projects = [];
             const existing = appSettings.projects.find((x) => x && x.name === p.name);
             if (existing) existing.color = colorInp.value;
-            else appSettings.projects.push({ name: p.name, color: colorInp.value });
+            else appSettings.projects.push({ name: p.name, color: colorInp.value, favicon: p.favicon || '' });
             await persistSettings();
             renderProjectsList();
+            if (typeof render === 'function') render();
+            if (typeof renderTopProject === 'function') renderTopProject();
+          };
+
+          const favBtn = document.createElement('button');
+          favBtn.type = 'button';
+          favBtn.title = p.favicon ? `Favicon: ${p.favicon} (click to edit)` : 'Add favicon (domain or image URL)';
+          favBtn.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:none;background:none;cursor:pointer;flex-shrink:0;opacity:0.9;';
+          const resolvedFav = resolveProjectFaviconUrl(p.favicon);
+          if (resolvedFav) {
+            const img = document.createElement('img');
+            img.src = resolvedFav;
+            img.alt = '';
+            img.width = 14;
+            img.height = 14;
+            img.style.cssText = 'width:14px;height:14px;border-radius:4px;object-fit:cover;';
+            img.onerror = () => { favBtn.textContent = '🌐'; };
+            favBtn.appendChild(img);
+          } else {
+            favBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="opacity:0.55;"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`;
+          }
+          favBtn.onclick = (ev) => {
+            ev.stopPropagation();
+            const existingPop = document.getElementById('proj-icon-popover');
+            if (existingPop) {
+              const wasSame = existingPop.dataset.projName === p.name;
+              existingPop.remove();
+              if (wasSame) return;
+            }
+
+            const pop = document.createElement('div');
+            pop.id = 'proj-icon-popover';
+            pop.dataset.projName = p.name;
+            pop.className = 'tt-dropdown';
+            pop.style.minWidth = '230px';
+            pop.style.padding = '10px';
+            pop.addEventListener('mousedown', (e) => e.stopPropagation());
+            pop.addEventListener('click', (e) => e.stopPropagation());
+
+            const saveFavValue = async (nextFav) => {
+              if (!Array.isArray(appSettings.projects)) appSettings.projects = [];
+              const existing = appSettings.projects.find((x) => x && x.name === p.name);
+              if (existing) existing.favicon = nextFav;
+              else appSettings.projects.push({ name: p.name, color: p.color, favicon: nextFav });
+              await persistSettings();
+              pop.remove();
+              document.removeEventListener('mousedown', onOutside);
+              renderProjectsList();
+              if (typeof render === 'function') render();
+              if (typeof renderTopProject === 'function') renderTopProject();
+            };
+
+            const onOutside = (e) => {
+              if (!pop.contains(e.target) && !favBtn.contains(e.target)) {
+                pop.remove();
+                document.removeEventListener('mousedown', onOutside);
+              }
+            };
+
+            const title = document.createElement('div');
+            title.className = 'tt-dropdown-title';
+            title.style.padding = '0 0 8px 0';
+            title.textContent = `Icon · ${p.name}`;
+            pop.appendChild(title);
+
+            // Upload local image button using a detached persistent file input
+            const upBtn = document.createElement('button');
+            upBtn.type = 'button';
+            upBtn.className = 'tt-dropdown-item';
+            upBtn.style.cssText = 'justify-content:center;gap:6px;border:1px solid var(--border,rgba(0,55,52,0.18));border-radius:8px;margin-bottom:8px;font-weight:600;';
+            upBtn.textContent = '↑ Upload image / favicon';
+            upBtn.onclick = () => {
+              let fi = document.getElementById('tt-proj-icon-file-global');
+              if (!fi) {
+                fi = document.createElement('input');
+                fi.id = 'tt-proj-icon-file-global';
+                fi.type = 'file';
+                fi.accept = 'image/*,.ico,.svg';
+                fi.style.cssText = 'position:fixed;left:-9999px;top:-9999px;opacity:0;';
+                document.body.appendChild(fi);
+              }
+              fi.value = '';
+              fi.onchange = async () => {
+                const f = fi.files && fi.files[0];
+                if (!f) return;
+                const dataUrl = await readProjectIconFile(f);
+                if (dataUrl) await saveFavValue(dataUrl);
+              };
+              fi.click();
+            };
+            pop.appendChild(upBtn);
+
+            // Domain or URL input
+            const inp = document.createElement('input');
+            inp.type = 'text';
+            inp.value = (p.favicon && !p.favicon.startsWith('data:image/')) ? p.favicon : '';
+            inp.placeholder = 'domain.com or image URL';
+            inp.style.cssText = 'width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:1px solid var(--border,rgba(0,55,52,0.2));background:var(--surface,#fff);color:var(--text,#0f2b27);font-size:12px;outline:none;margin-bottom:6px;';
+            inp.addEventListener('keydown', async (e) => {
+              if (e.key === 'Enter') { e.preventDefault(); await saveFavValue(inp.value.trim()); }
+              if (e.key === 'Escape') { pop.remove(); document.removeEventListener('mousedown', onOutside); }
+            });
+            pop.appendChild(inp);
+
+            const rowBtns = document.createElement('div');
+            rowBtns.style.cssText = 'display:flex;gap:6px;justify-content:flex-end;';
+            if (p.favicon) {
+              const clrBtn = document.createElement('button');
+              clrBtn.type = 'button';
+              clrBtn.textContent = 'Remove';
+              clrBtn.style.cssText = 'padding:5px 9px;border-radius:7px;border:1px solid rgba(231,76,60,0.35);background:transparent;color:#c0392b;font-size:11px;font-weight:600;cursor:pointer;margin-right:auto;';
+              clrBtn.onclick = () => saveFavValue('');
+              rowBtns.appendChild(clrBtn);
+            }
+            const saveBtn = document.createElement('button');
+            saveBtn.type = 'button';
+            saveBtn.textContent = 'Save URL';
+            saveBtn.style.cssText = 'padding:5px 10px;border-radius:7px;border:none;background:#003734;color:#42FEBA;font-size:11px;font-weight:700;cursor:pointer;';
+            saveBtn.onclick = () => saveFavValue(inp.value.trim());
+            rowBtns.appendChild(saveBtn);
+            pop.appendChild(rowBtns);
+
+            const rect = favBtn.getBoundingClientRect();
+            pop.style.top = `${rect.bottom + 8}px`;
+            pop.style.left = `${Math.max(12, Math.min(rect.left, window.innerWidth - 250))}px`;
+            document.body.appendChild(pop);
+            setTimeout(() => document.addEventListener('mousedown', onOutside), 0);
           };
 
           const lbl = document.createElement('span');
@@ -4195,6 +5039,7 @@
             syncProjectsDatalist();
           };
           chip.appendChild(colorInp);
+          chip.appendChild(favBtn);
           chip.appendChild(lbl);
           chip.appendChild(del);
           projectsList.appendChild(chip);
@@ -4516,12 +5361,48 @@
         if (typeof playSound === 'function') playSound('click');
       });
 
+      let pendingNewProjFaviconData = '';
+      const newProjFavFile = document.getElementById('new-proj-favicon-file');
+      const newProjFavUpload = document.getElementById('new-proj-favicon-upload');
+      const newProjFavPreview = document.getElementById('new-proj-favicon-preview');
+      const defaultUploadIconSvg = newProjFavPreview ? newProjFavPreview.innerHTML : '';
+
+      if (newProjFavUpload && newProjFavFile) {
+        newProjFavUpload.addEventListener('click', () => {
+          newProjFavFile.value = '';
+          newProjFavFile.click();
+        });
+        newProjFavFile.addEventListener('change', async () => {
+          const f = newProjFavFile.files && newProjFavFile.files[0];
+          if (!f) return;
+          const dataUrl = await readProjectIconFile(f);
+          if (dataUrl) {
+            pendingNewProjFaviconData = dataUrl;
+            if (newProjFavPreview) {
+              newProjFavPreview.innerHTML = '';
+              const img = document.createElement('img');
+              img.src = dataUrl;
+              img.alt = '';
+              img.width = 14;
+              img.height = 14;
+              img.style.cssText = 'width:14px;height:14px;border-radius:4px;object-fit:cover;';
+              newProjFavPreview.appendChild(img);
+            }
+          }
+        });
+      }
+
       if (addProjBtn) addProjBtn.addEventListener('click', async () => {
         const name = (newProjName.value || '').trim();
         if (!name) return;
+        const favInp = document.getElementById('new-proj-favicon');
+        const favicon = pendingNewProjFaviconData || (favInp ? favInp.value.trim() : '');
         if (!Array.isArray(appSettings.projects)) appSettings.projects = [];
-        appSettings.projects.push({ name, color: newProjColor.value || '#03a9f4' });
+        appSettings.projects.push({ name, color: newProjColor.value || '#03a9f4', favicon });
         newProjName.value = '';
+        if (favInp) favInp.value = '';
+        pendingNewProjFaviconData = '';
+        if (newProjFavPreview) newProjFavPreview.innerHTML = defaultUploadIconSvg;
         await persistSettings();
         renderProjectsList();
         syncProjectsDatalist();
@@ -4807,12 +5688,12 @@
       }
 
       function renderHeatmapAndDelta(data) {
-        // GitHub-style 182-day (26-week) focus heatmap
+        // 30-day focus consistency heatmap
         const grid = document.getElementById('heatmap-grid');
         if (grid) {
           const anchor = todayISO();
           const frag = document.createDocumentFragment();
-          for (let i = 181; i >= 0; i--) {
+          for (let i = 29; i >= 0; i--) {
             const iso = shiftISO(anchor, -i);
             const secs = (data[iso] && data[iso].workSeconds) || 0;
             const cell = document.createElement('div');
@@ -4947,11 +5828,12 @@
 
       // === Settings bindings for Hourly Rate & Sounds ===
       const earningsBadge = document.getElementById('earnings-badge');
-      let goalAlertedToday = false;
+      let goalAlertedDate = '';
       setInterval(() => {
-        if (!earningsBadge) return;
+        if (!earningsBadge || document.hidden) return;
         const rate = Number(appSettings.hourlyRate) || 0;
         const key = todayISO();
+        if (goalAlertedDate && goalAlertedDate !== key) goalAlertedDate = '';
         const todayMs = (state.entries || []).filter((e) => {
           const d = new Date(e.start);
           const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -4962,8 +5844,8 @@
         earningsBadge.textContent = rate > 0 ? `${appSettings.currency || 'R$'} ${(workedHours * rate).toFixed(2)}` : '';
 
         const goalMs = (appSettings.dailyGoalHours || 6) * 3600000;
-        if (!goalAlertedToday && (todayMs + activeMs) >= goalMs && goalMs > 0) {
-          goalAlertedToday = true;
+        if (goalAlertedDate !== key && (todayMs + activeMs) >= goalMs && goalMs > 0) {
+          goalAlertedDate = key;
           playSound('complete');
         }
       }, 1000);
@@ -5002,6 +5884,17 @@
         if (pomoInterval) { clearInterval(pomoInterval); pomoInterval = null; }
         pomoEndAt = null;
       }
+
+      window.__stopPomodoroFromTracker = () => {
+        if (!pomoInterval && pomoRemaining === 25 * 60 && pomoMode === 'focus') return;
+        stopPomoInterval();
+        pomoStartedTracker = false;
+        pomoMode = 'focus';
+        pomoRemaining = 25 * 60;
+        pomoTask = '';
+        if (pomoToggle) pomoToggle.textContent = 'Start 25m';
+        renderPomo();
+      };
 
       if (pomoToggle) pomoToggle.addEventListener('click', async () => {
         if (pomoInterval) {
@@ -5111,7 +6004,7 @@
       // Override global loadActivity when user is on a different day/period
       const origLoadActivity = window.loadActivity;
       setInterval(() => {
-        if (!origViewActivity.classList.contains('view-hidden')) {
+        if (!document.hidden && !origViewActivity.classList.contains('view-hidden')) {
           loadActivityEnhanced();
         }
       }, 1500);
@@ -5156,72 +6049,109 @@
       border-color: rgba(66, 254, 186, 0.7) !important;
       color: #42FEBA !important;
     }
+    #focus-music-popover, #focus-music-popover * { box-sizing: border-box; }
     #focus-music-popover {
       position: fixed;
       top: 68px;
-      right: 24px;
-      width: 316px;
-      background: #0d1b19;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
+      right: 20px;
+      width: 344px;
+      max-width: calc(100vw - 24px);
+      max-height: calc(100vh - 84px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, rgba(14, 30, 28, 0.96) 0%, rgba(8, 18, 17, 0.98) 100%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 20px;
       padding: 16px;
       color: #e8f1ee;
       z-index: 1200;
       display: none;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      gap: 11px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     #focus-music-popover.open { display: flex; }
     .fm-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      min-width: 0;
+    }
+    .fm-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fm-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #42FEBA;
+      box-shadow: 0 0 10px rgba(66, 254, 186, 0.75);
     }
     .fm-title {
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       color: #ffffff;
     }
     .fm-close {
-      background: transparent;
-      border: none;
-      color: rgba(255, 255, 255, 0.6);
-      font-size: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 15px;
       line-height: 1;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
       cursor: pointer;
-      padding: 2px 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
     }
-    .fm-close:hover { color: #ffffff; }
+    .fm-close:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
     .fm-styles {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
       gap: 6px;
+      padding: 1px 14px 3px 0;
+      -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 88%, transparent 100%);
     }
+    .fm-styles::-webkit-scrollbar { display: none; }
     .fm-chip {
+      flex-shrink: 0;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: rgba(255, 255, 255, 0.78);
       border-radius: 999px;
       padding: 5px 11px;
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    .fm-chip:hover { background: rgba(255, 255, 255, 0.12); }
+    .fm-chip:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
     .fm-chip.active {
-      background: #003734;
-      border-color: #42FEBA;
+      background: rgba(66, 254, 186, 0.14);
+      border-color: rgba(66, 254, 186, 0.65);
       color: #42FEBA;
     }
     .fm-player-frame {
       width: 100%;
-      height: 158px;
-      border-radius: 10px;
+      height: 146px;
+      border-radius: 12px;
       overflow: hidden;
       background: #081211;
       border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
     }
     .fm-player-frame iframe {
       width: 100%;
@@ -5229,11 +6159,20 @@
       border: 0;
       display: block;
     }
+    .fm-now-playing {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
     .fm-controls {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
     .fm-ctrl-group {
       display: flex;
@@ -5244,23 +6183,28 @@
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      border-radius: 10px;
+      border-radius: 999px;
       height: 32px;
       min-width: 32px;
-      padding: 0 10px;
+      padding: 0 11px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
     }
     .fm-ctrl-btn.primary {
       background: #42FEBA;
       border-color: #42FEBA;
       color: #003734;
+      padding: 0 16px;
+      font-weight: 700;
     }
-    .fm-ctrl-btn:hover { opacity: 0.9; }
+    .fm-ctrl-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .fm-ctrl-btn.primary:hover { background: #5effc6; }
+    .fm-ctrl-btn:active { transform: scale(0.96); }
     .fm-row {
       display: flex;
       align-items: center;
@@ -5270,9 +6214,32 @@
       color: rgba(255, 255, 255, 0.72);
     }
     .fm-vol {
+      -webkit-appearance: none;
+      appearance: none;
       flex: 1;
-      accent-color: #42FEBA;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
       cursor: pointer;
+    }
+    .fm-vol::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #42FEBA;
+      border: 2px solid #0b1c1a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .fm-vol::-webkit-slider-thumb:hover { transform: scale(1.18); }
+    .fm-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 2px 0;
     }
     .fm-custom-row {
       display: flex;
@@ -5281,14 +6248,15 @@
     .fm-custom-input {
       flex: 1;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 8px;
-      padding: 6px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 7px 10px;
       font-size: 11px;
       color: #ffffff;
       outline: none;
+      transition: border-color 0.15s ease;
     }
-    .fm-custom-input:focus { border-color: #42FEBA; }
+    .fm-custom-input:focus { border-color: rgba(66, 254, 186, 0.6); }
     .fm-toggle {
       display: flex;
       align-items: center;
@@ -5297,58 +6265,80 @@
       color: rgba(255, 255, 255, 0.78);
       cursor: pointer;
     }
-    .fm-toggle input { accent-color: #42FEBA; cursor: pointer; }
+    .fm-toggle input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 17px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .fm-toggle input::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.18s ease;
+    }
+    .fm-toggle input:checked { background: #42FEBA; }
+    .fm-toggle input:checked::after { transform: translateX(13px); background: #003734; }
   </style>
 
   <div id="focus-music-popover" role="dialog" aria-label="Focus Music Player">
     <div class="fm-head">
-      <span class="fm-title">Focus Music</span>
+      <span class="fm-title-wrap"><span class="fm-live-dot" aria-hidden="true"></span><span class="fm-title">Focus Music</span></span>
       <button type="button" class="fm-close" id="fm-close-btn" aria-label="Close">&times;</button>
     </div>
     <div class="fm-styles" id="fm-styles"></div>
     <div class="fm-player-frame" id="fm-frame-wrap">
       <div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;color:rgba(255,255,255,0.5);">Choose a style and press Play</div>
     </div>
-    <div class="fm-controls">
-      <div class="fm-ctrl-group">
-        <button type="button" class="fm-ctrl-btn" id="fm-prev-btn" title="Previous track">&lsaquo;</button>
-        <button type="button" class="fm-ctrl-btn primary" id="fm-play-btn">Play</button>
-        <button type="button" class="fm-ctrl-btn" id="fm-next-btn" title="Next track">&rsaquo;</button>
-      </div>
-      <span id="fm-track-label" style="font-size:11px;color:rgba(255,255,255,0.65);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Lo-Fi</span>
+    <div class="fm-now-playing" id="fm-track-label">Lo-Fi</div>
+    <div class="fm-row" style="gap:8px;width:100%;min-width:0;">
+      <span id="fm-cur-time" style="min-width:34px;font-variant-numeric:tabular-nums;font-size:10px;opacity:0.72;">00:00</span>
+      <input type="range" min="0" max="100" value="0" class="fm-vol" id="fm-seek-slider" title="Seek video" style="min-width:0;" />
+      <span id="fm-dur-time" style="min-width:34px;text-align:right;font-variant-numeric:tabular-nums;font-size:10px;opacity:0.72;">00:00</span>
     </div>
-    <div class="fm-row" style="gap:6px;">
-      <span id="fm-cur-time" style="min-width:34px;font-variant-numeric:tabular-nums;font-size:10px;">00:00</span>
-      <input type="range" min="0" max="100" value="0" class="fm-vol" id="fm-seek-slider" title="Seek video" />
-      <span id="fm-dur-time" style="min-width:34px;text-align:right;font-variant-numeric:tabular-nums;font-size:10px;">00:00</span>
+    <div class="fm-controls" style="justify-content:center;gap:10px;padding:2px 0;">
+      <button type="button" class="fm-ctrl-btn" id="fm-prev-btn" title="Previous track" style="width:34px;height:34px;padding:0;">&lsaquo;</button>
+      <button type="button" class="fm-ctrl-btn primary" id="fm-play-btn" style="height:36px;min-width:96px;box-shadow:0 6px 20px rgba(66,254,186,0.28);">Play</button>
+      <button type="button" class="fm-ctrl-btn" id="fm-next-btn" title="Next track" style="width:34px;height:34px;padding:0;">&rsaquo;</button>
     </div>
-    <div class="fm-row">
-      <span>Ambient</span>
+    <div class="fm-row" style="gap:8px;width:100%;min-width:0;">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" style="flex-shrink:0;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <input type="range" min="0" max="100" value="40" class="fm-vol" id="fm-vol-slider" style="min-width:0;" />
+      <span id="fm-vol-val" style="min-width:28px;text-align:right;font-size:10px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,0.72);">40%</span>
+    </div>
+    <div class="fm-row" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:7px 10px;">
       <button type="button" class="fm-chip" id="fm-ambient-btn">Brown Noise: Off</button>
+      <label class="fm-toggle" style="gap:8px;">
+        <span>Auto-play</span>
+        <input type="checkbox" id="fm-auto-timer" />
+      </label>
     </div>
-    <div class="fm-row">
-      <span>Vol</span>
-      <input type="range" min="0" max="100" value="40" class="fm-vol" id="fm-vol-slider" />
-      <span id="fm-vol-val" style="min-width:28px;text-align:right;">40%</span>
-    </div>
-    <label class="fm-toggle">
-      <span>Auto-play with Timer</span>
-      <input type="checkbox" id="fm-auto-timer" />
-    </label>
-    <div class="fm-custom-row">
-      <input type="text" class="fm-custom-input" id="fm-custom-url" placeholder="Paste YouTube video or playlist URL" />
-      <button type="button" class="fm-ctrl-btn" id="fm-custom-btn">Load</button>
+    <div class="fm-custom-row" style="width:100%;min-width:0;">
+      <input type="text" class="fm-custom-input" id="fm-custom-url" placeholder="Paste YouTube video or playlist URL" style="min-width:0;" />
+      <button type="button" class="fm-ctrl-btn" id="fm-custom-btn" style="border-radius:10px;flex-shrink:0;">Load</button>
     </div>
   </div>
 
   <script id="focus-music-script">
     (() => {
       const PRESETS = [
-        { id: 'lofi', label: 'Lo-Fi', tracks: ['jfKfPfyJRdk', 'rUxyKA_-grg', 'lTRiuFIWV54'] },
+        { id: 'lofi', label: 'Lo-Fi', tracks: ['lTRiuFIWV54', '7NOSDKb0HlU', 'n61ULEU7CO0'] },
         { id: 'deep', label: 'Deep Focus', tracks: ['4xDzrJKXOOY', 'WPni755-Krg', 'M5QY2_8704o'] },
         { id: 'ambient', label: 'Ambient', tracks: ['sjkrrmBnpGE', '1ZYbU82GVz4', 'yIQd2Ya0Ziw'] },
-        { id: 'piano', label: 'Piano', tracks: ['lCOF9LN_Zxs', 'WJ3-F02-F_Y', '4oStw0r33so'] },
-        { id: 'works', label: 'Focus Works', tracks: ['n61ULEU7CO0', '7NOSDKb0HlU', 'M5QY2_8704o'] }
+        { id: 'piano', label: 'Piano', tracks: ['lCOF9LN_Zxs', 'WJ3-F02-F_Y'] },
+        { id: 'works', label: 'Focus Works', tracks: ['n61ULEU7CO0', '7NOSDKb0HlU', 'M5QY2_8704o'] },
+        { id: 'binaural', label: 'Binaural', tracks: ['lkkGlVWvkLk', '1_G60OdEzXs', 'pQI64hD2sJw'] },
+        { id: 'japanese', label: 'Japanese Music', tracks: ['td7S7ksT6kE', '052SKxwoysM', 'SuzmYTFGBuQ'] }
       ];
       const KEY = 'tt_focus_music_v1';
       let saved = {};
@@ -6098,7 +7088,10 @@
             onboarded: true
           };
           try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch {}
-          // Sync daily goal to backend settings so Daily Work Goal reflects onboarding choice
+          // Sync daily goal immediately in memory & backend settings so Daily Work Goal reflects onboarding choice
+          if (typeof window.__syncDailyGoalHours === 'function') {
+            window.__syncDailyGoalHours(obSelectedGoal);
+          }
           fetch('/api/settings')
             .then((r) => r.json())
             .then((cur) => fetch('/api/settings', {
@@ -6107,8 +7100,12 @@
               body: JSON.stringify({ ...cur, dailyGoalHours: obSelectedGoal })
             }))
             .then(() => {
-              const goalInp = document.getElementById('set-goal-hours');
-              if (goalInp) goalInp.value = obSelectedGoal;
+              if (typeof window.__syncDailyGoalHours === 'function') {
+                window.__syncDailyGoalHours(obSelectedGoal);
+              } else {
+                const goalInp = document.getElementById('set-goal-hours');
+                if (goalInp) goalInp.value = obSelectedGoal;
+              }
             })
             .catch(() => {});
           overlay.classList.remove('open');
@@ -6205,44 +7202,6 @@
           profile.onboarded = true;
           try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch {}
           applyI18n();
-        });
-        document.getElementById('gh-preview-onboarding')?.addEventListener('click', () => {
-          profile.onboarded = false;
-          try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch {}
-          location.reload();
-        });
-        document.getElementById('gh-export-backup')?.addEventListener('click', async () => {
-          try {
-            const [sRes, aRes] = await Promise.all([fetch('/api/state'), fetch('/api/activity')]);
-            const backup = { version: 1, exportedAt: new Date().toISOString(), profile, state: await sRes.json(), activity: await aRes.json() };
-            const text = JSON.stringify(backup, null, 2);
-            await window.saveExportFile('time-tracker-backup.json', text);
-          } catch {
-            window.showExportToast?.('Failed to export backup', true);
-          }
-        });
-        const ghImportInp = document.getElementById('gh-import-backup');
-        document.getElementById('gh-import-trigger')?.addEventListener('click', () => {
-          if (ghImportInp) { ghImportInp.value = ''; ghImportInp.click(); }
-        });
-        ghImportInp?.addEventListener('change', async (ev) => {
-          const file = ev.target.files?.[0];
-          if (!file) return;
-          try {
-            const data = JSON.parse(await file.text());
-            if (data.profile) {
-              profile = data.profile;
-              localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-              applyI18n();
-            }
-            if (data.state) {
-              await fetch('/api/state', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data.state) });
-            }
-            window.showExportToast?.('Backup imported! Reloading...');
-            setTimeout(() => location.reload(), 600);
-          } catch {
-            window.showExportToast?.('Invalid backup JSON file', true);
-          }
         });
       }
 
@@ -6492,7 +7451,7 @@
       }
 
       // 2. Full 7-language i18n engine (EN, PT, ES, FR, DE, ZH, JA)
-      const FULL_I18N = {"pt": {"Tracker": "Rastreador", "Activity": "Atividade", "Insights": "Insights", "Settings": "Configurações", "Today Focus": "Foco Hoje", "Idle": "Inativo", "IDLE": "INATIVO", "FOCUSING": "FOCANDO", "Welcome Back!": "Bem-vindo de volta!", "What are you working on?": "No que você está trabalhando?", "Project": "Projeto", "Projects": "Projetos", "START": "INICIAR", "STOP": "PARAR", "DISCARD": "DESCARTAR", "Daily Work Goal": "Meta Diária de Foco", "Daily Work Goal (hours)": "Meta Diária de Foco (horas)", "Start 25m": "Iniciar 25m", "Start 5m": "Iniciar 5m", "Reset": "Resetar", "Filter by task, project or tag...": "Filtrar por tarefa, projeto ou tag...", "+ Manual Entry": "+ Entrada Manual", "Task": "Tarefa", "Tags (comma)": "Tags (vírgula)", "Date": "Data", "Start": "Início", "End": "Fim", "Cancel": "Cancelar", "ADD ENTRY": "ADICIONAR", "This week": "Esta semana", "Today": "Hoje", "Saved to data/entries.csv": "Salvo em data/entries.csv", "Week total:": "Total da semana:", "Day": "Dia", "Week": "Semana", "Month": "Mês", "Active time:": "Tempo ativo:", "Reset Day": "Limpar Dia", "Tracker (Work)": "Tracker (Trabalho)", "Activity: Work": "Atividade: Trabalho", "Activity: Personal": "Atividade: Pessoal", "Focus Score": "Pontuação de Foco", "Apps": "Aplicativos", "Websites": "Sites", "Work": "Trabalho", "Personal": "Pessoal", "Total in period:": "Total no período:", "Peak Focus Hour": "Horário de Pico", "Last 7 days": "Últimos 7 dias", "Last 7 Days:": "Últimos 7 dias:", "Pomodoros": "Pomodoros", "Completed this week": "Concluídos esta semana", "Goal Days Hit": "Dias na Meta", "Days meeting daily goal": "Dias que bateram a meta", "Top Project": "Projeto Principal", "Most time this week": "Mais tempo esta semana", "Focus Consistency (Last 6 Months)": "Consistência de Foco (Últimos 6 Meses)", "Less ·": "Menos ·", "More": "Mais", "Time by Project (7d)": "Tempo por Projeto (7d)", "Time by Tag (7d)": "Tempo por Tag (7d)", "No project data yet.": "Nenhum dado de projeto ainda.", "No tag data yet.": "Nenhum dado de tag ainda.", "Weekly AI Reading": "Leitura Semanal com IA", "Generate weekly reading": "Gerar leitura da semana", "Click the button to generate 3 practical recommendations based on your last 7 days.": "Clique no botão para gerar 3 recomendações práticas com base nos seus últimos 7 dias.", "Productivity & Monitor": "Produtividade e Monitor", "Focus & Productivity": "Foco e Produtividade", "Hourly Rate (optional, 0 = hidden)": "Valor/Hora (opcional, 0 = oculto)", "Idle Timeout (minutes, 0 = off)": "Tempo de Inatividade (min, 0 = off)", "Ignored Apps (comma separated)": "Apps Ignorados (separados por vírgula)", "UI Sounds (Web Audio chimes)": "Sons da Interface", "SAVE SETTINGS": "SALVAR CONFIGURAÇÕES", "+ Add": "+ Adicionar", "+ Add Color": "+ Adicionar Cor", "Tag Colors": "Cores das Tags", "Profile & Language": "Perfil e Idioma", "Your name": "Seu nome", "Language": "Idioma", "Save Profile": "Salvar Perfil", "Preview Onboarding": "Ver Onboarding", "Export & Import": "Exportar e Importar", "Export your tracked time, activity reports, or restore a full JSON backup from one place.": "Exporte seu tempo registrado, relatórios de atividade ou restaure um backup JSON em um só lugar.", "Export Entries CSV": "Exportar Tarefas CSV", "Export Activity CSV": "Exportar Atividade CSV", "Export Activity MD": "Exportar Atividade MD", "Export JSON": "Exportar JSON", "Import JSON": "Importar JSON", "Export Backup (JSON)": "Exportar Backup (JSON)", "Import Backup (JSON)": "Importar Backup (JSON)", "Data & Danger Zone": "Dados e Zona de Perigo", "Permanently clear all recorded activity logs. This action cannot be undone.": "Apaga permanentemente todos os logs de atividade registrados. Esta ação não pode ser desfeita.", "Reset ALL Activity Data": "Apagar TODOS os Dados", "Productivity AI": "IA de Produtividade", "Save locally": "Salvar localmente", "Send": "Enviar", "Ask how your focus is going today, where most of your time went, or request practical suggestions.": "Pergunte como está seu foco hoje, onde foi mais tempo ou peça sugestões práticas.", "Analyze my day": "Analisar meu dia", "Where did I lose time?": "Onde perdi tempo?", "Focus plan": "Plano de foco", "Quick summary": "Resumo rápido", "Analyze my day...": "Analise meu dia...", "API Key (stored locally)": "Chave API (salva localmente)", "Model (auto default)": "Modelo (padrão automático)", "Project name": "Nome do projeto", "Select or type": "Selecione ou digite", "Tag name (e.g. design)": "Nome da tag (ex.: design)", "e.g. Client call": "ex.: Reunião com cliente", "Search or create tag...": "Buscar ou criar tag...", "Weekly Trend": "Tendência Semanal", "Tracked vs. Active Work": "Registrado vs. Trabalho Ativo", "Focus vs. Distraction by Hour": "Foco vs. Distração por Hora", "Focus": "Foco", "Distraction": "Distração", "Previous week": "Semana anterior", "Tracker (Declared)": "Tracker (Declarado)", "Active Work (Apps)": "Trabalho Ativo (Apps)", "AI Providers": "Provedores de IA", "SAVE AI PROVIDER": "SALVAR PROVEDOR DE IA", "Save AI Provider": "Salvar Provedor de IA", "Model": "Modelo", "design, call": "design, reunião"}, "es": {"Tracker": "Rastreador", "Activity": "Actividad", "Insights": "Análisis", "Settings": "Ajustes", "Today Focus": "Enfoque Hoy", "Idle": "Inactivo", "IDLE": "INACTIVO", "FOCUSING": "ENFOCADO", "Welcome Back!": "¡Bienvenido de nuevo!", "What are you working on?": "¿En qué estás trabajando?", "Project": "Proyecto", "Projects": "Proyectos", "START": "INICIAR", "STOP": "DETENER", "DISCARD": "DESCARTAR", "Daily Work Goal": "Meta Diaria de Enfoque", "Daily Work Goal (hours)": "Meta Diaria de Enfoque (horas)", "Start 25m": "Iniciar 25m", "Start 5m": "Iniciar 5m", "Reset": "Reiniciar", "Filter by task, project or tag...": "Filtrar por tarea, proyecto o etiqueta...", "+ Manual Entry": "+ Entrada Manual", "Task": "Tarea", "Tags (comma)": "Etiquetas (coma)", "Date": "Fecha", "Start": "Inicio", "End": "Fin", "Cancel": "Cancelar", "ADD ENTRY": "AGREGAR", "This week": "Esta semana", "Today": "Hoy", "Saved to data/entries.csv": "Guardado en data/entries.csv", "Week total:": "Total semanal:", "Day": "Día", "Week": "Semana", "Month": "Mes", "Active time:": "Tiempo activo:", "Reset Day": "Reiniciar Día", "Tracker (Work)": "Rastreador (Trabajo)", "Activity: Work": "Actividad: Trabajo", "Activity: Personal": "Actividad: Personal", "Focus Score": "Puntaje de Enfoque", "Apps": "Aplicaciones", "Websites": "Sitios web", "Work": "Trabajo", "Personal": "Personal", "Total in period:": "Total en período:", "Peak Focus Hour": "Hora Pico de Enfoque", "Last 7 days": "Últimos 7 días", "Last 7 Days:": "Últimos 7 días:", "Pomodoros": "Pomodoros", "Completed this week": "Completados esta semana", "Goal Days Hit": "Días en Meta", "Days meeting daily goal": "Días cumpliendo la meta", "Top Project": "Proyecto Principal", "Most time this week": "Más tiempo esta semana", "Focus Consistency (Last 6 Months)": "Consistencia de Enfoque (Últimos 6 Meses)", "Less ·": "Menos ·", "More": "Más", "Time by Project (7d)": "Tiempo por Proyecto (7d)", "Time by Tag (7d)": "Tiempo por Etiqueta (7d)", "No project data yet.": "Aún no hay datos de proyectos.", "No tag data yet.": "Aún no hay datos de etiquetas.", "Weekly AI Reading": "Lectura Semanal con IA", "Generate weekly reading": "Generar lectura semanal", "Click the button to generate 3 practical recommendations based on your last 7 days.": "Haz clic en el botón para generar 3 recomendaciones prácticas basadas en tus últimos 7 días.", "Productivity & Monitor": "Productividad y Monitor", "Focus & Productivity": "Enfoque y Productividad", "Hourly Rate (optional, 0 = hidden)": "Tarifa por hora (opcional, 0 = oculto)", "Idle Timeout (minutes, 0 = off)": "Tiempo de inactividad (min, 0 = off)", "Ignored Apps (comma separated)": "Apps ignoradas (separadas por coma)", "UI Sounds (Web Audio chimes)": "Sonidos de interfaz", "SAVE SETTINGS": "GUARDAR AJUSTES", "+ Add": "+ Agregar", "+ Add Color": "+ Agregar Color", "Tag Colors": "Colores de Etiquetas", "Profile & Language": "Perfil e Idioma", "Your name": "Tu nombre", "Language": "Idioma", "Save Profile": "Guardar Perfil", "Preview Onboarding": "Ver Inicio", "Export & Import": "Exportar e Importar", "Export your tracked time, activity reports, or restore a full JSON backup from one place.": "Exporta tu tiempo registrado, reportes de actividad o restaura un respaldo JSON desde un solo lugar.", "Export Entries CSV": "Exportar Tareas CSV", "Export Activity CSV": "Exportar Actividad CSV", "Export Activity MD": "Exportar Actividad MD", "Export JSON": "Exportar JSON", "Import JSON": "Importar JSON", "Export Backup (JSON)": "Exportar Respaldo (JSON)", "Import Backup (JSON)": "Importar Respaldo (JSON)", "Data & Danger Zone": "Datos y Zona de Peligro", "Permanently clear all recorded activity logs. This action cannot be undone.": "Borra permanentemente todos los registros de actividad. Esta acción no se puede deshacer.", "Reset ALL Activity Data": "Borrar TODOS los Datos", "Productivity AI": "IA de Productividad", "Save locally": "Guardar localmente", "Send": "Enviar", "Ask how your focus is going today, where most of your time went, or request practical suggestions.": "Pregunta cómo va tu enfoque hoy, dónde fue más tiempo o pide sugerencias prácticas.", "Analyze my day": "Analizar mi día", "Where did I lose time?": "¿Dónde perdí tiempo?", "Focus plan": "Plan de enfoque", "Quick summary": "Resumen rápido", "Analyze my day...": "Analiza mi día...", "API Key (stored locally)": "Clave API (guardada localmente)", "Model (auto default)": "Modelo (predeterminado)", "Project name": "Nombre del proyecto", "Select or type": "Selecciona o escribe", "Tag name (e.g. design)": "Nombre de etiqueta (ej. diseño)", "e.g. Client call": "ej. Llamada con cliente", "Search or create tag...": "Buscar o crear etiqueta...", "Weekly Trend": "Tendencia Semanal", "Tracked vs. Active Work": "Registrado vs. Trabajo Activo", "Focus vs. Distraction by Hour": "Enfoque vs. Distracción por Hora", "Focus": "Enfoque", "Distraction": "Distracción", "Previous week": "Semana anterior", "Tracker (Declared)": "Rastreador (Declarado)", "Active Work (Apps)": "Trabajo Activo (Apps)", "AI Providers": "Proveedores de IA", "SAVE AI PROVIDER": "GUARDAR PROVEEDOR DE IA", "Save AI Provider": "Guardar Proveedor de IA", "Model": "Modelo", "design, call": "diseño, llamada"}, "fr": {"Tracker": "Suivi", "Activity": "Activité", "Insights": "Analyses", "Settings": "Paramètres", "Today Focus": "Focus du Jour", "Idle": "Inactif", "IDLE": "INACTIF", "FOCUSING": "EN FOCUS", "Welcome Back!": "Bon retour !", "What are you working on?": "Sur quoi travaillez-vous ?", "Project": "Projet", "Projects": "Projets", "START": "DÉMARRER", "STOP": "ARRÊTER", "DISCARD": "ANNULER", "Daily Work Goal": "Objectif Quotidien", "Daily Work Goal (hours)": "Objectif Quotidien (heures)", "Start 25m": "Démarrer 25m", "Start 5m": "Démarrer 5m", "Reset": "Réinitialiser", "Filter by task, project or tag...": "Filtrer par tâche, projet ou tag...", "+ Manual Entry": "+ Entrée Manuelle", "Task": "Tâche", "Tags (comma)": "Tags (virgule)", "Date": "Date", "Start": "Début", "End": "Fin", "Cancel": "Annuler", "ADD ENTRY": "AJOUTER", "This week": "Cette semaine", "Today": "Aujourd’hui", "Saved to data/entries.csv": "Enregistré dans data/entries.csv", "Week total:": "Total semaine :", "Day": "Jour", "Week": "Semaine", "Month": "Mois", "Active time:": "Temps actif :", "Reset Day": "Effacer le Jour", "Tracker (Work)": "Suivi (Travail)", "Activity: Work": "Activité : Travail", "Activity: Personal": "Activité : Personnel", "Focus Score": "Score de Focus", "Apps": "Applications", "Websites": "Sites web", "Work": "Travail", "Personal": "Personnel", "Total in period:": "Total période :", "Peak Focus Hour": "Heure de Pic", "Last 7 days": "7 derniers jours", "Last 7 Days:": "7 derniers jours :", "Pomodoros": "Pomodoros", "Completed this week": "Terminés cette semaine", "Goal Days Hit": "Jours d’Objectif", "Days meeting daily goal": "Jours ayant atteint l’objectif", "Top Project": "Projet Principal", "Most time this week": "Le plus de temps cette semaine", "Focus Consistency (Last 6 Months)": "Régularité de Focus (6 Derniers Mois)", "Less ·": "Moins ·", "More": "Plus", "Time by Project (7d)": "Temps par Projet (7j)", "Time by Tag (7d)": "Temps par Tag (7j)", "No project data yet.": "Aucune donnée de projet.", "No tag data yet.": "Aucune donnée de tag.", "Weekly AI Reading": "Analyse IA Hebdomadaire", "Generate weekly reading": "Générer l’analyse hebdomadaire", "Click the button to generate 3 practical recommendations based on your last 7 days.": "Cliquez sur le bouton pour générer 3 recommandations pratiques basées sur vos 7 derniers jours.", "Productivity & Monitor": "Productivité et Moniteur", "Focus & Productivity": "Focus et Productivité", "Hourly Rate (optional, 0 = hidden)": "Taux horaire (optionnel, 0 = masqué)", "Idle Timeout (minutes, 0 = off)": "Délai d’inactivité (min, 0 = off)", "Ignored Apps (comma separated)": "Apps ignorées (séparées par virgule)", "UI Sounds (Web Audio chimes)": "Sons d’interface", "SAVE SETTINGS": "ENREGISTRER", "+ Add": "+ Ajouter", "+ Add Color": "+ Ajouter Couleur", "Tag Colors": "Couleurs des Tags", "Profile & Language": "Profil et Langue", "Your name": "Votre nom", "Language": "Langue", "Save Profile": "Enregistrer le Profil", "Preview Onboarding": "Voir l’Accueil", "Export & Import": "Exporter et Importer", "Export your tracked time, activity reports, or restore a full JSON backup from one place.": "Exportez votre temps suivi, vos rapports d’activité ou restaurez une sauvegarde JSON au même endroit.", "Export Entries CSV": "Exporter Tâches CSV", "Export Activity CSV": "Exporter Activité CSV", "Export Activity MD": "Exporter Activité MD", "Export JSON": "Exporter JSON", "Import JSON": "Importer JSON", "Export Backup (JSON)": "Exporter Sauvegarde (JSON)", "Import Backup (JSON)": "Importer Sauvegarde (JSON)", "Data & Danger Zone": "Données et Zone de Danger", "Permanently clear all recorded activity logs. This action cannot be undone.": "Efface définitivement tous les journaux d’activité enregistrés. Action irréversible.", "Reset ALL Activity Data": "Effacer TOUTES les Données", "Productivity AI": "IA Productivité", "Save locally": "Enregistrer localement", "Send": "Envoyer", "Ask how your focus is going today, where most of your time went, or request practical suggestions.": "Demandez où en est votre focus aujourd’hui ou demandez des conseils pratiques.", "Analyze my day": "Analyser ma journée", "Where did I lose time?": "Où ai-je perdu du temps ?", "Focus plan": "Plan de focus", "Quick summary": "Résumé rapide", "Analyze my day...": "Analysez ma journée...", "API Key (stored locally)": "Clé API (stockée localement)", "Model (auto default)": "Modèle (par défaut)", "Project name": "Nom du projet", "Select or type": "Sélectionner ou saisir", "Tag name (e.g. design)": "Nom du tag (ex. design)", "e.g. Client call": "ex. Appel client", "Search or create tag...": "Rechercher ou créer un tag...", "Weekly Trend": "Tendance Hebdomadaire", "Tracked vs. Active Work": "Suivi vs. Travail Actif", "Focus vs. Distraction by Hour": "Focus vs. Distraction par Heure", "Focus": "Focus", "Distraction": "Distraction", "Previous week": "Semaine précédente", "Tracker (Declared)": "Suivi (Déclaré)", "Active Work (Apps)": "Travail Actif (Apps)", "AI Providers": "Fournisseurs d’IA", "SAVE AI PROVIDER": "ENREGISTRER LE FOURNISSEUR", "Save AI Provider": "Enregistrer le Fournisseur", "Model": "Modèle", "design, call": "design, appel"}, "de": {"Tracker": "Tracker", "Activity": "Aktivität", "Insights": "Einblicke", "Settings": "Einstellungen", "Today Focus": "Fokus Heute", "Idle": "Inaktiv", "IDLE": "INAKTIV", "FOCUSING": "IM FOKUS", "Welcome Back!": "Willkommen zurück!", "What are you working on?": "Woran arbeitest du?", "Project": "Projekt", "Projects": "Projekte", "START": "STARTEN", "STOP": "STOPPEN", "DISCARD": "VERWERFEN", "Daily Work Goal": "Tägliches Fokusziel", "Daily Work Goal (hours)": "Tägliches Fokusziel (Stunden)", "Start 25m": "Start 25m", "Start 5m": "Start 5m", "Reset": "Zurücksetzen", "Filter by task, project or tag...": "Nach Aufgabe, Projekt oder Tag filtern...", "+ Manual Entry": "+ Manueller Eintrag", "Task": "Aufgabe", "Tags (comma)": "Tags (Komma)", "Date": "Datum", "Start": "Start", "End": "Ende", "Cancel": "Abbrechen", "ADD ENTRY": "HINZUFÜGEN", "This week": "Diese Woche", "Today": "Heute", "Saved to data/entries.csv": "Gespeichert in data/entries.csv", "Week total:": "Woche gesamt:", "Day": "Tag", "Week": "Woche", "Month": "Monat", "Active time:": "Aktive Zeit:", "Reset Day": "Tag löschen", "Tracker (Work)": "Tracker (Arbeit)", "Activity: Work": "Aktivität: Arbeit", "Activity: Personal": "Aktivität: Privat", "Focus Score": "Fokus-Score", "Apps": "Apps", "Websites": "Webseiten", "Work": "Arbeit", "Personal": "Privat", "Total in period:": "Gesamt im Zeitraum:", "Peak Focus Hour": "Beste Fokusstunde", "Last 7 days": "Letzte 7 Tage", "Last 7 Days:": "Letzte 7 Tage:", "Pomodoros": "Pomodoros", "Completed this week": "Diese Woche abgeschlossen", "Goal Days Hit": "Zieltage erreicht", "Days meeting daily goal": "Tage mit erreichtem Ziel", "Top Project": "Top-Projekt", "Most time this week": "Meiste Zeit diese Woche", "Focus Consistency (Last 6 Months)": "Fokus-Konstanz (Letzte 6 Monate)", "Less ·": "Weniger ·", "More": "Mehr", "Time by Project (7d)": "Zeit nach Projekt (7T)", "Time by Tag (7d)": "Zeit nach Tag (7T)", "No project data yet.": "Noch keine Projektdaten.", "No tag data yet.": "Noch keine Tag-Daten.", "Weekly AI Reading": "Wöchentliche KI-Auswertung", "Generate weekly reading": "Wochenanalyse erstellen", "Click the button to generate 3 practical recommendations based on your last 7 days.": "Klicke auf den Button, um 3 praktische Empfehlungen basierend auf deinen letzten 7 Tagen zu erhalten.", "Productivity & Monitor": "Produktivität & Monitor", "Focus & Productivity": "Fokus & Produktivität", "Hourly Rate (optional, 0 = hidden)": "Stundensatz (optional, 0 = aus)", "Idle Timeout (minutes, 0 = off)": "Inaktivitäts-Timeout (Min., 0 = aus)", "Ignored Apps (comma separated)": "Ignorierte Apps (kommagetrennt)", "UI Sounds (Web Audio chimes)": "UI-Klänge", "SAVE SETTINGS": "EINSTELLUNGEN SPEICHERN", "+ Add": "+ Hinzufügen", "+ Add Color": "+ Farbe hinzufügen", "Tag Colors": "Tag-Farben", "Profile & Language": "Profil & Sprache", "Your name": "Dein Name", "Language": "Sprache", "Save Profile": "Profil speichern", "Preview Onboarding": "Onboarding ansehen", "Export & Import": "Export & Import", "Export your tracked time, activity reports, or restore a full JSON backup from one place.": "Exportiere erfasste Zeiten, Aktivitätsberichte oder stelle ein JSON-Backup an einem Ort wieder her.", "Export Entries CSV": "Einträge CSV exportieren", "Export Activity CSV": "Aktivität CSV exportieren", "Export Activity MD": "Aktivität MD exportieren", "Export JSON": "JSON exportieren", "Import JSON": "JSON importieren", "Export Backup (JSON)": "Backup exportieren (JSON)", "Import Backup (JSON)": "Backup importieren (JSON)", "Data & Danger Zone": "Daten & Gefahrenzone", "Permanently clear all recorded activity logs. This action cannot be undone.": "Löscht alle gespeicherten Aktivitätsdaten dauerhaft. Dies kann nicht rückgängig gemacht werden.", "Reset ALL Activity Data": "ALLE Aktivitätsdaten löschen", "Productivity AI": "Produktivitäts-KI", "Save locally": "Lokal speichern", "Send": "Senden", "Ask how your focus is going today, where most of your time went, or request practical suggestions.": "Frag, wie dein Fokus heute läuft oder hol dir praktische Tipps.", "Analyze my day": "Meinen Tag analysieren", "Where did I lose time?": "Wo habe ich Zeit verloren?", "Focus plan": "Fokusplan", "Quick summary": "Kurzzusammenfassung", "Analyze my day...": "Analysiere meinen Tag...", "API Key (stored locally)": "API-Schlüssel (lokal gespeichert)", "Model (auto default)": "Modell (Standard)", "Project name": "Projektname", "Select or type": "Auswählen oder eingeben", "Tag name (e.g. design)": "Tag-Name (z. B. Design)", "e.g. Client call": "z. B. Kundengespräch", "Search or create tag...": "Tag suchen oder erstellen...", "Weekly Trend": "Wochentrend", "Tracked vs. Active Work": "Erfasst vs. Aktive Arbeit", "Focus vs. Distraction by Hour": "Fokus vs. Ablenkung pro Stunde", "Focus": "Fokus", "Distraction": "Ablenkung", "Previous week": "Vorherige Woche", "Tracker (Declared)": "Tracker (Erfasst)", "Active Work (Apps)": "Aktive Arbeit (Apps)", "AI Providers": "KI-Anbieter", "SAVE AI PROVIDER": "KI-ANBIETER SPEICHERN", "Save AI Provider": "KI-Anbieter speichern", "Model": "Modell", "design, call": "Design, Anruf"}, "zh": {"Tracker": "计时器", "Activity": "活动", "Insights": "洞察", "Settings": "设置", "Today Focus": "今日专注", "Idle": "空闲", "IDLE": "空闲", "FOCUSING": "专注中", "Welcome Back!": "欢迎回来！", "What are you working on?": "你正在做什么？", "Project": "项目", "Projects": "项目", "START": "开始", "STOP": "停止", "DISCARD": "丢弃", "Daily Work Goal": "每日专注目标", "Daily Work Goal (hours)": "每日专注目标（小时）", "Start 25m": "开始 25 分钟", "Start 5m": "开始 5 分钟", "Reset": "重置", "Filter by task, project or tag...": "按任务、项目或标签筛选...", "+ Manual Entry": "+ 手动添加", "Task": "任务", "Tags (comma)": "标签（逗号分隔）", "Date": "日期", "Start": "开始", "End": "结束", "Cancel": "取消", "ADD ENTRY": "添加记录", "This week": "本周", "Today": "今天", "Saved to data/entries.csv": "已保存到 data/entries.csv", "Week total:": "本周总计：", "Day": "日", "Week": "周", "Month": "月", "Active time:": "活跃时间：", "Reset Day": "清空今日", "Tracker (Work)": "计时（工作）", "Activity: Work": "活动：工作", "Activity: Personal": "活动：个人", "Focus Score": "专注评分", "Apps": "应用", "Websites": "网站", "Work": "工作", "Personal": "个人", "Total in period:": "周期总计：", "Peak Focus Hour": "最佳专注时段", "Last 7 days": "最近 7 天", "Last 7 Days:": "最近 7 天：", "Pomodoros": "番茄钟", "Completed this week": "本周完成", "Goal Days Hit": "达标天数", "Days meeting daily goal": "达成每日目标的天数", "Top Project": "主要项目", "Most time this week": "本周耗时最多", "Focus Consistency (Last 6 Months)": "专注连贯性（近 6 个月）", "Less ·": "少 ·", "More": "多", "Time by Project (7d)": "按项目统计（7天）", "Time by Tag (7d)": "按标签统计（7天）", "No project data yet.": "暂无项目数据。", "No tag data yet.": "暂无标签数据。", "Weekly AI Reading": "每周 AI 分析", "Generate weekly reading": "生成每周分析", "Click the button to generate 3 practical recommendations based on your last 7 days.": "点击按钮，根据您过去 7 天的数据生成 3 条实用建议。", "Productivity & Monitor": "效率与监控", "Focus & Productivity": "专注与效率", "Hourly Rate (optional, 0 = hidden)": "时薪（可选，0 = 隐藏）", "Idle Timeout (minutes, 0 = off)": "空闲超时（分钟，0 = 关闭）", "Ignored Apps (comma separated)": "忽略的应用（逗号分隔）", "UI Sounds (Web Audio chimes)": "界面提示音", "SAVE SETTINGS": "保存设置", "+ Add": "+ 添加", "+ Add Color": "+ 添加颜色", "Tag Colors": "标签颜色", "Profile & Language": "个人资料与语言", "Your name": "你的名字", "Language": "语言", "Save Profile": "保存资料", "Preview Onboarding": "预览引导页", "Export & Import": "导出与导入", "Export your tracked time, activity reports, or restore a full JSON backup from one place.": "在此统一导出时间记录、活动报告或恢复 JSON 备份。", "Export Entries CSV": "导出记录 CSV", "Export Activity CSV": "导出活动 CSV", "Export Activity MD": "导出活动 MD", "Export JSON": "导出 JSON", "Import JSON": "导入 JSON", "Export Backup (JSON)": "导出备份 (JSON)", "Import Backup (JSON)": "导入备份 (JSON)", "Data & Danger Zone": "数据与危险区域", "Permanently clear all recorded activity logs. This action cannot be undone.": "永久清除所有已记录的活动日志，此操作无法撤销。", "Reset ALL Activity Data": "清除所有活动数据", "Productivity AI": "效率 AI", "Save locally": "本地保存", "Send": "发送", "Ask how your focus is going today, where most of your time went, or request practical suggestions.": "询问今天的专注情况、时间去向或获取实用建议。", "Analyze my day": "分析我的一天", "Where did I lose time?": "我在哪里浪费了时间？", "Focus plan": "专注计划", "Quick summary": "快速总结", "Analyze my day...": "分析我的一天...", "API Key (stored locally)": "API 密钥（仅本地保存）", "Model (auto default)": "模型（自动默认）", "Project name": "项目名称", "Select or type": "选择或输入", "Tag name (e.g. design)": "标签名（例如 design）", "e.g. Client call": "例如 客户电话", "Search or create tag...": "搜索或创建标签...", "Weekly Trend": "每周趋势", "Tracked vs. Active Work": "已记录 vs. 活跃工作", "Focus vs. Distraction by Hour": "每小时专注与分心对比", "Focus": "专注", "Distraction": "分心", "Previous week": "上周", "Tracker (Declared)": "计时器（已记录）", "Active Work (Apps)": "活跃工作（应用）", "AI Providers": "AI 提供商", "SAVE AI PROVIDER": "保存 AI 提供商", "Save AI Provider": "保存 AI 提供商", "Model": "模型", "design, call": "设计, 通话"}, "ja": {"Tracker": "トラッカー", "Activity": "アクティビティ", "Insights": "インサイト", "Settings": "設定", "Today Focus": "今日の集中", "Idle": "待機中", "IDLE": "待機中", "FOCUSING": "集中中", "Welcome Back!": "おかえりなさい！", "What are you working on?": "今何に取り組んでいますか？", "Project": "プロジェクト", "Projects": "プロジェクト", "START": "開始", "STOP": "停止", "DISCARD": "破棄", "Daily Work Goal": "1日の集中目標", "Daily Work Goal (hours)": "1日の集中目標（時間）", "Start 25m": "25分開始", "Start 5m": "5分開始", "Reset": "リセット", "Filter by task, project or tag...": "タスク、プロジェクト、タグで検索...", "+ Manual Entry": "+ 手動追加", "Task": "タスク", "Tags (comma)": "タグ（カンマ区切り）", "Date": "日付", "Start": "開始", "End": "終了", "Cancel": "キャンセル", "ADD ENTRY": "追加", "This week": "今週", "Today": "今日", "Saved to data/entries.csv": "data/entries.csv に保存済み", "Week total:": "今週の合計：", "Day": "日", "Week": "週", "Month": "月", "Active time:": "アクティブ時間：", "Reset Day": "今日をリセット", "Tracker (Work)": "トラッカー（仕事）", "Activity: Work": "アクティビティ：仕事", "Activity: Personal": "アクティビティ：個人", "Focus Score": "集中スコア", "Apps": "アプリ", "Websites": "ウェブサイト", "Work": "仕事", "Personal": "個人", "Total in period:": "期間合計：", "Peak Focus Hour": "集中ピーク時間", "Last 7 days": "過去7日間", "Last 7 Days:": "過去7日間：", "Pomodoros": "ポモドーロ", "Completed this week": "今週の完了数", "Goal Days Hit": "目標達成日数", "Days meeting daily goal": "目標を達成した日数", "Top Project": "トッププロジェクト", "Most time this week": "今週最も時間を使った", "Focus Consistency (Last 6 Months)": "集中の継続性（過去6か月）", "Less ·": "少 ·", "More": "多", "Time by Project (7d)": "プロジェクト別時間（7日）", "Time by Tag (7d)": "タグ別時間（7日）", "No project data yet.": "プロジェクトデータはまだありません。", "No tag data yet.": "タグデータはまだありません。", "Weekly AI Reading": "週間 AI レポート", "Generate weekly reading": "週間レポートを生成", "Click the button to generate 3 practical recommendations based on your last 7 days.": "ボタンをクリックして、過去7日間のデータに基づく3つの実践的な提案を生成します。", "Productivity & Monitor": "生産性とモニター", "Focus & Productivity": "集中と生産性", "Hourly Rate (optional, 0 = hidden)": "時給（任意、0 = 非表示）", "Idle Timeout (minutes, 0 = off)": "アイドル判定（分、0 = オフ）", "Ignored Apps (comma separated)": "除外アプリ（カンマ区切り）", "UI Sounds (Web Audio chimes)": "UIサウンド", "SAVE SETTINGS": "設定を保存", "+ Add": "+ 追加", "+ Add Color": "+ 色を追加", "Tag Colors": "タグカラー", "Profile & Language": "プロフィールと言語", "Your name": "お名前", "Language": "言語", "Save Profile": "プロフィールを保存", "Preview Onboarding": "オンボーディングを見る", "Export & Import": "エクスポートとインポート", "Export your tracked time, activity reports, or restore a full JSON backup from one place.": "作業記録やアクティビティレポートの出力、JSONバックアップの復元をここで行えます。", "Export Entries CSV": "記録をCSV出力", "Export Activity CSV": "アクティビティCSV出力", "Export Activity MD": "アクティビティMD出力", "Export JSON": "JSON出力", "Import JSON": "JSON読込", "Export Backup (JSON)": "バックアップ出力 (JSON)", "Import Backup (JSON)": "バックアップ復元 (JSON)", "Data & Danger Zone": "データと危険エリア", "Permanently clear all recorded activity logs. This action cannot be undone.": "記録されたアクティビティログをすべて完全に削除します。元に戻せません。", "Reset ALL Activity Data": "すべてのデータを削除", "Productivity AI": "生産性 AI", "Save locally": "ローカル保存", "Send": "送信", "Ask how your focus is going today, where most of your time went, or request practical suggestions.": "今日の集中状況や時間の使い方について質問できます。", "Analyze my day": "今日を分析", "Where did I lose time?": "どこで時間を失った？", "Focus plan": "集中プラン", "Quick summary": "クイック要約", "Analyze my day...": "今日を分析...", "API Key (stored locally)": "APIキー（ローカル保存）", "Model (auto default)": "モデル（自動デフォルト）", "Project name": "プロジェクト名", "Select or type": "選択または入力", "Tag name (e.g. design)": "タグ名（例：design）", "e.g. Client call": "例：クライアント通話", "Search or create tag...": "タグを検索または作成...", "Weekly Trend": "週間トレンド", "Tracked vs. Active Work": "記録時間 vs. アクティブ作業", "Focus vs. Distraction by Hour": "時間帯別の集中と脱線", "Focus": "集中", "Distraction": "脱線", "Previous week": "先週", "Tracker (Declared)": "トラッカー（記録）", "Active Work (Apps)": "アクティブ作業（アプリ）", "AI Providers": "AI プロバイダー", "SAVE AI PROVIDER": "AI プロバイダーを保存", "Save AI Provider": "AI プロバイダーを保存", "Model": "モデル", "design, call": "デザイン, 通話"}};
+      const FULL_I18N = {"pt": {"Tracker": "Rastreador", "Activity": "Atividade", "Insights": "Insights", "Settings": "Configurações", "Today Focus": "Foco Hoje", "Idle": "Inativo", "IDLE": "INATIVO", "FOCUSING": "FOCANDO", "Welcome Back!": "Bem-vindo de volta!", "What are you working on?": "No que você está trabalhando?", "Project": "Projeto", "Projects": "Projetos", "START": "INICIAR", "STOP": "PARAR", "DISCARD": "DESCARTAR", "Daily Work Goal": "Meta Diária de Foco", "Daily Work Goal (hours)": "Meta Diária de Foco (horas)", "Start 25m": "Iniciar 25m", "Start 5m": "Iniciar 5m", "Reset": "Resetar", "Filter by task, project or tag...": "Filtrar por tarefa, projeto ou tag...", "+ Manual Entry": "+ Entrada Manual", "Task": "Tarefa", "Tags (comma)": "Tags (vírgula)", "Date": "Data", "Start": "Início", "End": "Fim", "Cancel": "Cancelar", "ADD ENTRY": "ADICIONAR", "This week": "Esta semana", "Today": "Hoje", "Saved to data/entries.csv": "Salvo em data/entries.csv", "Week total:": "Total da semana:", "Day": "Dia", "Week": "Semana", "Month": "Mês", "Active time:": "Tempo ativo:", "Reset Day": "Limpar Dia", "Tracker (Work)": "Tracker (Trabalho)", "Activity: Work": "Atividade: Trabalho", "Activity: Personal": "Atividade: Pessoal", "Focus Score": "Pontuação de Foco", "Apps": "Aplicativos", "Websites": "Sites", "Work": "Trabalho", "Personal": "Pessoal", "Total in period:": "Total no período:", "Peak Focus Hour": "Horário de Pico", "Last 7 days": "Últimos 7 dias", "Last 7 Days:": "Últimos 7 dias:", "Pomodoros": "Pomodoros", "Completed this week": "Concluídos esta semana", "Goal Days Hit": "Dias na Meta", "Days meeting daily goal": "Dias que bateram a meta", "Top Project": "Projeto Principal", "Most time this week": "Mais tempo esta semana", "Focus Consistency (Last 6 Months)": "Consistência de Foco (Últimos 6 Meses)", "Less ·": "Menos ·", "More": "Mais", "Time by Project (7d)": "Tempo por Projeto (7d)", "Time by Tag (7d)": "Tempo por Tag (7d)", "No project data yet.": "Nenhum dado de projeto ainda.", "No tag data yet.": "Nenhum dado de tag ainda.", "Weekly AI Reading": "Leitura Semanal com IA", "Generate weekly reading": "Gerar leitura da semana", "Click the button to generate 3 practical recommendations based on your last 7 days.": "Clique no botão para gerar 3 recomendações práticas com base nos seus últimos 7 dias.", "Productivity & Monitor": "Produtividade e Monitor", "Focus & Productivity": "Foco e Produtividade", "Hourly Rate (optional, 0 = hidden)": "Valor/Hora (opcional, 0 = oculto)", "Idle Timeout (minutes, 0 = off)": "Tempo de Inatividade (min, 0 = off)", "Ignored Apps (comma separated)": "Apps Ignorados (separados por vírgula)", "UI Sounds (Web Audio chimes)": "Sons da Interface", "SAVE SETTINGS": "SALVAR CONFIGURAÇÕES", "+ Add": "+ Adicionar", "+ Add Color": "+ Adicionar Cor", "Tag Colors": "Cores das Tags", "Profile & Language": "Perfil e Idioma", "Your name": "Seu nome", "Language": "Idioma", "Save Profile": "Salvar Perfil", "Preview Onboarding": "Ver Onboarding", "Export & Import": "Exportar e Importar", "Export your tracked time, activity reports, or restore a full JSON backup from one place.": "Exporte seu tempo registrado, relatórios de atividade ou restaure um backup JSON em um só lugar.", "Export Entries CSV": "Exportar Tarefas CSV", "Export Activity CSV": "Exportar Atividade CSV", "Export Activity MD": "Exportar Atividade MD", "Export JSON": "Exportar JSON", "Import JSON": "Importar JSON", "Export Backup (JSON)": "Exportar Backup (JSON)", "Import Backup (JSON)": "Importar Backup (JSON)", "Data & Danger Zone": "Dados e Zona de Perigo", "Permanently clear all recorded activity logs. This action cannot be undone.": "Apaga permanentemente todos os logs de atividade registrados. Esta ação não pode ser desfeita.", "Reset ALL Activity Data": "Apagar TODOS os Dados", "Productivity AI": "IA de Produtividade", "Save locally": "Salvar localmente", "Send": "Enviar", "Ask how your focus is going today, where most of your time went, or request practical suggestions.": "Pergunte como está seu foco hoje, onde foi mais tempo ou peça sugestões práticas.", "Analyze my day": "Analisar meu dia", "Where did I lose time?": "Onde perdi tempo?", "Focus plan": "Plano de foco", "Quick summary": "Resumo rápido", "Analyze my day...": "Analise meu dia...", "API Key (stored locally)": "Chave API (salva localmente)", "Model (auto default)": "Modelo (padrão automático)", "Project name": "Nome do projeto", "Select or type": "Selecione ou digite", "Tag name (e.g. design)": "Nome da tag (ex.: design)", "e.g. Client call": "ex.: Reunião com cliente", "Search or create tag...": "Buscar ou criar tag...", "Weekly Trend": "Tendência Semanal", "Tracked vs. Active Work": "Registrado vs. Trabalho Ativo", "Focus vs. Distraction by Hour": "Foco vs. Distração por Hora", "Focus": "Foco", "Distraction": "Distração", "Previous week": "Semana anterior", "Tracker (Declared)": "Tracker (Declarado)", "Active Work (Apps)": "Trabalho Ativo (Apps)", "AI Providers": "Provedores de IA", "SAVE AI PROVIDER": "SALVAR PROVEDOR DE IA", "Save AI Provider": "Salvar Provedor de IA", "Model": "Modelo", "design, call": "design, reunião", "Focus Consistency (Last 30 Days)": "Consistência de Foco (Últimos 30 Dias)", "Search or create project...": "Buscar ou criar projeto..."}, "es": {"Tracker": "Rastreador", "Activity": "Actividad", "Insights": "Análisis", "Settings": "Ajustes", "Today Focus": "Enfoque Hoy", "Idle": "Inactivo", "IDLE": "INACTIVO", "FOCUSING": "ENFOCADO", "Welcome Back!": "¡Bienvenido de nuevo!", "What are you working on?": "¿En qué estás trabajando?", "Project": "Proyecto", "Projects": "Proyectos", "START": "INICIAR", "STOP": "DETENER", "DISCARD": "DESCARTAR", "Daily Work Goal": "Meta Diaria de Enfoque", "Daily Work Goal (hours)": "Meta Diaria de Enfoque (horas)", "Start 25m": "Iniciar 25m", "Start 5m": "Iniciar 5m", "Reset": "Reiniciar", "Filter by task, project or tag...": "Filtrar por tarea, proyecto o etiqueta...", "+ Manual Entry": "+ Entrada Manual", "Task": "Tarea", "Tags (comma)": "Etiquetas (coma)", "Date": "Fecha", "Start": "Inicio", "End": "Fin", "Cancel": "Cancelar", "ADD ENTRY": "AGREGAR", "This week": "Esta semana", "Today": "Hoy", "Saved to data/entries.csv": "Guardado en data/entries.csv", "Week total:": "Total semanal:", "Day": "Día", "Week": "Semana", "Month": "Mes", "Active time:": "Tiempo activo:", "Reset Day": "Reiniciar Día", "Tracker (Work)": "Rastreador (Trabajo)", "Activity: Work": "Actividad: Trabajo", "Activity: Personal": "Actividad: Personal", "Focus Score": "Puntaje de Enfoque", "Apps": "Aplicaciones", "Websites": "Sitios web", "Work": "Trabajo", "Personal": "Personal", "Total in period:": "Total en período:", "Peak Focus Hour": "Hora Pico de Enfoque", "Last 7 days": "Últimos 7 días", "Last 7 Days:": "Últimos 7 días:", "Pomodoros": "Pomodoros", "Completed this week": "Completados esta semana", "Goal Days Hit": "Días en Meta", "Days meeting daily goal": "Días cumpliendo la meta", "Top Project": "Proyecto Principal", "Most time this week": "Más tiempo esta semana", "Focus Consistency (Last 6 Months)": "Consistencia de Enfoque (Últimos 6 Meses)", "Less ·": "Menos ·", "More": "Más", "Time by Project (7d)": "Tiempo por Proyecto (7d)", "Time by Tag (7d)": "Tiempo por Etiqueta (7d)", "No project data yet.": "Aún no hay datos de proyectos.", "No tag data yet.": "Aún no hay datos de etiquetas.", "Weekly AI Reading": "Lectura Semanal con IA", "Generate weekly reading": "Generar lectura semanal", "Click the button to generate 3 practical recommendations based on your last 7 days.": "Haz clic en el botón para generar 3 recomendaciones prácticas basadas en tus últimos 7 días.", "Productivity & Monitor": "Productividad y Monitor", "Focus & Productivity": "Enfoque y Productividad", "Hourly Rate (optional, 0 = hidden)": "Tarifa por hora (opcional, 0 = oculto)", "Idle Timeout (minutes, 0 = off)": "Tiempo de inactividad (min, 0 = off)", "Ignored Apps (comma separated)": "Apps ignoradas (separadas por coma)", "UI Sounds (Web Audio chimes)": "Sonidos de interfaz", "SAVE SETTINGS": "GUARDAR AJUSTES", "+ Add": "+ Agregar", "+ Add Color": "+ Agregar Color", "Tag Colors": "Colores de Etiquetas", "Profile & Language": "Perfil e Idioma", "Your name": "Tu nombre", "Language": "Idioma", "Save Profile": "Guardar Perfil", "Preview Onboarding": "Ver Inicio", "Export & Import": "Exportar e Importar", "Export your tracked time, activity reports, or restore a full JSON backup from one place.": "Exporta tu tiempo registrado, reportes de actividad o restaura un respaldo JSON desde un solo lugar.", "Export Entries CSV": "Exportar Tareas CSV", "Export Activity CSV": "Exportar Actividad CSV", "Export Activity MD": "Exportar Actividad MD", "Export JSON": "Exportar JSON", "Import JSON": "Importar JSON", "Export Backup (JSON)": "Exportar Respaldo (JSON)", "Import Backup (JSON)": "Importar Respaldo (JSON)", "Data & Danger Zone": "Datos y Zona de Peligro", "Permanently clear all recorded activity logs. This action cannot be undone.": "Borra permanentemente todos los registros de actividad. Esta acción no se puede deshacer.", "Reset ALL Activity Data": "Borrar TODOS los Datos", "Productivity AI": "IA de Productividad", "Save locally": "Guardar localmente", "Send": "Enviar", "Ask how your focus is going today, where most of your time went, or request practical suggestions.": "Pregunta cómo va tu enfoque hoy, dónde fue más tiempo o pide sugerencias prácticas.", "Analyze my day": "Analizar mi día", "Where did I lose time?": "¿Dónde perdí tiempo?", "Focus plan": "Plan de enfoque", "Quick summary": "Resumen rápido", "Analyze my day...": "Analiza mi día...", "API Key (stored locally)": "Clave API (guardada localmente)", "Model (auto default)": "Modelo (predeterminado)", "Project name": "Nombre del proyecto", "Select or type": "Selecciona o escribe", "Tag name (e.g. design)": "Nombre de etiqueta (ej. diseño)", "e.g. Client call": "ej. Llamada con cliente", "Search or create tag...": "Buscar o crear etiqueta...", "Weekly Trend": "Tendencia Semanal", "Tracked vs. Active Work": "Registrado vs. Trabajo Activo", "Focus vs. Distraction by Hour": "Enfoque vs. Distracción por Hora", "Focus": "Enfoque", "Distraction": "Distracción", "Previous week": "Semana anterior", "Tracker (Declared)": "Rastreador (Declarado)", "Active Work (Apps)": "Trabajo Activo (Apps)", "AI Providers": "Proveedores de IA", "SAVE AI PROVIDER": "GUARDAR PROVEEDOR DE IA", "Save AI Provider": "Guardar Proveedor de IA", "Model": "Modelo", "design, call": "diseño, llamada", "Focus Consistency (Last 30 Days)": "Consistencia de Enfoque (Últimos 30 Días)", "Search or create project...": "Buscar o crear proyecto..."}, "fr": {"Tracker": "Suivi", "Activity": "Activité", "Insights": "Analyses", "Settings": "Paramètres", "Today Focus": "Focus du Jour", "Idle": "Inactif", "IDLE": "INACTIF", "FOCUSING": "EN FOCUS", "Welcome Back!": "Bon retour !", "What are you working on?": "Sur quoi travaillez-vous ?", "Project": "Projet", "Projects": "Projets", "START": "DÉMARRER", "STOP": "ARRÊTER", "DISCARD": "ANNULER", "Daily Work Goal": "Objectif Quotidien", "Daily Work Goal (hours)": "Objectif Quotidien (heures)", "Start 25m": "Démarrer 25m", "Start 5m": "Démarrer 5m", "Reset": "Réinitialiser", "Filter by task, project or tag...": "Filtrer par tâche, projet ou tag...", "+ Manual Entry": "+ Entrée Manuelle", "Task": "Tâche", "Tags (comma)": "Tags (virgule)", "Date": "Date", "Start": "Début", "End": "Fin", "Cancel": "Annuler", "ADD ENTRY": "AJOUTER", "This week": "Cette semaine", "Today": "Aujourd’hui", "Saved to data/entries.csv": "Enregistré dans data/entries.csv", "Week total:": "Total semaine :", "Day": "Jour", "Week": "Semaine", "Month": "Mois", "Active time:": "Temps actif :", "Reset Day": "Effacer le Jour", "Tracker (Work)": "Suivi (Travail)", "Activity: Work": "Activité : Travail", "Activity: Personal": "Activité : Personnel", "Focus Score": "Score de Focus", "Apps": "Applications", "Websites": "Sites web", "Work": "Travail", "Personal": "Personnel", "Total in period:": "Total période :", "Peak Focus Hour": "Heure de Pic", "Last 7 days": "7 derniers jours", "Last 7 Days:": "7 derniers jours :", "Pomodoros": "Pomodoros", "Completed this week": "Terminés cette semaine", "Goal Days Hit": "Jours d’Objectif", "Days meeting daily goal": "Jours ayant atteint l’objectif", "Top Project": "Projet Principal", "Most time this week": "Le plus de temps cette semaine", "Focus Consistency (Last 6 Months)": "Régularité de Focus (6 Derniers Mois)", "Less ·": "Moins ·", "More": "Plus", "Time by Project (7d)": "Temps par Projet (7j)", "Time by Tag (7d)": "Temps par Tag (7j)", "No project data yet.": "Aucune donnée de projet.", "No tag data yet.": "Aucune donnée de tag.", "Weekly AI Reading": "Analyse IA Hebdomadaire", "Generate weekly reading": "Générer l’analyse hebdomadaire", "Click the button to generate 3 practical recommendations based on your last 7 days.": "Cliquez sur le bouton pour générer 3 recommandations pratiques basées sur vos 7 derniers jours.", "Productivity & Monitor": "Productivité et Moniteur", "Focus & Productivity": "Focus et Productivité", "Hourly Rate (optional, 0 = hidden)": "Taux horaire (optionnel, 0 = masqué)", "Idle Timeout (minutes, 0 = off)": "Délai d’inactivité (min, 0 = off)", "Ignored Apps (comma separated)": "Apps ignorées (séparées par virgule)", "UI Sounds (Web Audio chimes)": "Sons d’interface", "SAVE SETTINGS": "ENREGISTRER", "+ Add": "+ Ajouter", "+ Add Color": "+ Ajouter Couleur", "Tag Colors": "Couleurs des Tags", "Profile & Language": "Profil et Langue", "Your name": "Votre nom", "Language": "Langue", "Save Profile": "Enregistrer le Profil", "Preview Onboarding": "Voir l’Accueil", "Export & Import": "Exporter et Importer", "Export your tracked time, activity reports, or restore a full JSON backup from one place.": "Exportez votre temps suivi, vos rapports d’activité ou restaurez une sauvegarde JSON au même endroit.", "Export Entries CSV": "Exporter Tâches CSV", "Export Activity CSV": "Exporter Activité CSV", "Export Activity MD": "Exporter Activité MD", "Export JSON": "Exporter JSON", "Import JSON": "Importer JSON", "Export Backup (JSON)": "Exporter Sauvegarde (JSON)", "Import Backup (JSON)": "Importer Sauvegarde (JSON)", "Data & Danger Zone": "Données et Zone de Danger", "Permanently clear all recorded activity logs. This action cannot be undone.": "Efface définitivement tous les journaux d’activité enregistrés. Action irréversible.", "Reset ALL Activity Data": "Effacer TOUTES les Données", "Productivity AI": "IA Productivité", "Save locally": "Enregistrer localement", "Send": "Envoyer", "Ask how your focus is going today, where most of your time went, or request practical suggestions.": "Demandez où en est votre focus aujourd’hui ou demandez des conseils pratiques.", "Analyze my day": "Analyser ma journée", "Where did I lose time?": "Où ai-je perdu du temps ?", "Focus plan": "Plan de focus", "Quick summary": "Résumé rapide", "Analyze my day...": "Analysez ma journée...", "API Key (stored locally)": "Clé API (stockée localement)", "Model (auto default)": "Modèle (par défaut)", "Project name": "Nom du projet", "Select or type": "Sélectionner ou saisir", "Tag name (e.g. design)": "Nom du tag (ex. design)", "e.g. Client call": "ex. Appel client", "Search or create tag...": "Rechercher ou créer un tag...", "Weekly Trend": "Tendance Hebdomadaire", "Tracked vs. Active Work": "Suivi vs. Travail Actif", "Focus vs. Distraction by Hour": "Focus vs. Distraction par Heure", "Focus": "Focus", "Distraction": "Distraction", "Previous week": "Semaine précédente", "Tracker (Declared)": "Suivi (Déclaré)", "Active Work (Apps)": "Travail Actif (Apps)", "AI Providers": "Fournisseurs d’IA", "SAVE AI PROVIDER": "ENREGISTRER LE FOURNISSEUR", "Save AI Provider": "Enregistrer le Fournisseur", "Model": "Modèle", "design, call": "design, appel", "Focus Consistency (Last 30 Days)": "Régularité de Focus (30 derniers jours)", "Search or create project...": "Rechercher ou créer un projet..."}, "de": {"Tracker": "Tracker", "Activity": "Aktivität", "Insights": "Einblicke", "Settings": "Einstellungen", "Today Focus": "Fokus Heute", "Idle": "Inaktiv", "IDLE": "INAKTIV", "FOCUSING": "IM FOKUS", "Welcome Back!": "Willkommen zurück!", "What are you working on?": "Woran arbeitest du?", "Project": "Projekt", "Projects": "Projekte", "START": "STARTEN", "STOP": "STOPPEN", "DISCARD": "VERWERFEN", "Daily Work Goal": "Tägliches Fokusziel", "Daily Work Goal (hours)": "Tägliches Fokusziel (Stunden)", "Start 25m": "Start 25m", "Start 5m": "Start 5m", "Reset": "Zurücksetzen", "Filter by task, project or tag...": "Nach Aufgabe, Projekt oder Tag filtern...", "+ Manual Entry": "+ Manueller Eintrag", "Task": "Aufgabe", "Tags (comma)": "Tags (Komma)", "Date": "Datum", "Start": "Start", "End": "Ende", "Cancel": "Abbrechen", "ADD ENTRY": "HINZUFÜGEN", "This week": "Diese Woche", "Today": "Heute", "Saved to data/entries.csv": "Gespeichert in data/entries.csv", "Week total:": "Woche gesamt:", "Day": "Tag", "Week": "Woche", "Month": "Monat", "Active time:": "Aktive Zeit:", "Reset Day": "Tag löschen", "Tracker (Work)": "Tracker (Arbeit)", "Activity: Work": "Aktivität: Arbeit", "Activity: Personal": "Aktivität: Privat", "Focus Score": "Fokus-Score", "Apps": "Apps", "Websites": "Webseiten", "Work": "Arbeit", "Personal": "Privat", "Total in period:": "Gesamt im Zeitraum:", "Peak Focus Hour": "Beste Fokusstunde", "Last 7 days": "Letzte 7 Tage", "Last 7 Days:": "Letzte 7 Tage:", "Pomodoros": "Pomodoros", "Completed this week": "Diese Woche abgeschlossen", "Goal Days Hit": "Zieltage erreicht", "Days meeting daily goal": "Tage mit erreichtem Ziel", "Top Project": "Top-Projekt", "Most time this week": "Meiste Zeit diese Woche", "Focus Consistency (Last 6 Months)": "Fokus-Konstanz (Letzte 6 Monate)", "Less ·": "Weniger ·", "More": "Mehr", "Time by Project (7d)": "Zeit nach Projekt (7T)", "Time by Tag (7d)": "Zeit nach Tag (7T)", "No project data yet.": "Noch keine Projektdaten.", "No tag data yet.": "Noch keine Tag-Daten.", "Weekly AI Reading": "Wöchentliche KI-Auswertung", "Generate weekly reading": "Wochenanalyse erstellen", "Click the button to generate 3 practical recommendations based on your last 7 days.": "Klicke auf den Button, um 3 praktische Empfehlungen basierend auf deinen letzten 7 Tagen zu erhalten.", "Productivity & Monitor": "Produktivität & Monitor", "Focus & Productivity": "Fokus & Produktivität", "Hourly Rate (optional, 0 = hidden)": "Stundensatz (optional, 0 = aus)", "Idle Timeout (minutes, 0 = off)": "Inaktivitäts-Timeout (Min., 0 = aus)", "Ignored Apps (comma separated)": "Ignorierte Apps (kommagetrennt)", "UI Sounds (Web Audio chimes)": "UI-Klänge", "SAVE SETTINGS": "EINSTELLUNGEN SPEICHERN", "+ Add": "+ Hinzufügen", "+ Add Color": "+ Farbe hinzufügen", "Tag Colors": "Tag-Farben", "Profile & Language": "Profil & Sprache", "Your name": "Dein Name", "Language": "Sprache", "Save Profile": "Profil speichern", "Preview Onboarding": "Onboarding ansehen", "Export & Import": "Export & Import", "Export your tracked time, activity reports, or restore a full JSON backup from one place.": "Exportiere erfasste Zeiten, Aktivitätsberichte oder stelle ein JSON-Backup an einem Ort wieder her.", "Export Entries CSV": "Einträge CSV exportieren", "Export Activity CSV": "Aktivität CSV exportieren", "Export Activity MD": "Aktivität MD exportieren", "Export JSON": "JSON exportieren", "Import JSON": "JSON importieren", "Export Backup (JSON)": "Backup exportieren (JSON)", "Import Backup (JSON)": "Backup importieren (JSON)", "Data & Danger Zone": "Daten & Gefahrenzone", "Permanently clear all recorded activity logs. This action cannot be undone.": "Löscht alle gespeicherten Aktivitätsdaten dauerhaft. Dies kann nicht rückgängig gemacht werden.", "Reset ALL Activity Data": "ALLE Aktivitätsdaten löschen", "Productivity AI": "Produktivitäts-KI", "Save locally": "Lokal speichern", "Send": "Senden", "Ask how your focus is going today, where most of your time went, or request practical suggestions.": "Frag, wie dein Fokus heute läuft oder hol dir praktische Tipps.", "Analyze my day": "Meinen Tag analysieren", "Where did I lose time?": "Wo habe ich Zeit verloren?", "Focus plan": "Fokusplan", "Quick summary": "Kurzzusammenfassung", "Analyze my day...": "Analysiere meinen Tag...", "API Key (stored locally)": "API-Schlüssel (lokal gespeichert)", "Model (auto default)": "Modell (Standard)", "Project name": "Projektname", "Select or type": "Auswählen oder eingeben", "Tag name (e.g. design)": "Tag-Name (z. B. Design)", "e.g. Client call": "z. B. Kundengespräch", "Search or create tag...": "Tag suchen oder erstellen...", "Weekly Trend": "Wochentrend", "Tracked vs. Active Work": "Erfasst vs. Aktive Arbeit", "Focus vs. Distraction by Hour": "Fokus vs. Ablenkung pro Stunde", "Focus": "Fokus", "Distraction": "Ablenkung", "Previous week": "Vorherige Woche", "Tracker (Declared)": "Tracker (Erfasst)", "Active Work (Apps)": "Aktive Arbeit (Apps)", "AI Providers": "KI-Anbieter", "SAVE AI PROVIDER": "KI-ANBIETER SPEICHERN", "Save AI Provider": "KI-Anbieter speichern", "Model": "Modell", "design, call": "Design, Anruf", "Focus Consistency (Last 30 Days)": "Fokus-Konstanz (Letzte 30 Tage)", "Search or create project...": "Projekt suchen oder erstellen..."}, "zh": {"Tracker": "计时器", "Activity": "活动", "Insights": "洞察", "Settings": "设置", "Today Focus": "今日专注", "Idle": "空闲", "IDLE": "空闲", "FOCUSING": "专注中", "Welcome Back!": "欢迎回来！", "What are you working on?": "你正在做什么？", "Project": "项目", "Projects": "项目", "START": "开始", "STOP": "停止", "DISCARD": "丢弃", "Daily Work Goal": "每日专注目标", "Daily Work Goal (hours)": "每日专注目标（小时）", "Start 25m": "开始 25 分钟", "Start 5m": "开始 5 分钟", "Reset": "重置", "Filter by task, project or tag...": "按任务、项目或标签筛选...", "+ Manual Entry": "+ 手动添加", "Task": "任务", "Tags (comma)": "标签（逗号分隔）", "Date": "日期", "Start": "开始", "End": "结束", "Cancel": "取消", "ADD ENTRY": "添加记录", "This week": "本周", "Today": "今天", "Saved to data/entries.csv": "已保存到 data/entries.csv", "Week total:": "本周总计：", "Day": "日", "Week": "周", "Month": "月", "Active time:": "活跃时间：", "Reset Day": "清空今日", "Tracker (Work)": "计时（工作）", "Activity: Work": "活动：工作", "Activity: Personal": "活动：个人", "Focus Score": "专注评分", "Apps": "应用", "Websites": "网站", "Work": "工作", "Personal": "个人", "Total in period:": "周期总计：", "Peak Focus Hour": "最佳专注时段", "Last 7 days": "最近 7 天", "Last 7 Days:": "最近 7 天：", "Pomodoros": "番茄钟", "Completed this week": "本周完成", "Goal Days Hit": "达标天数", "Days meeting daily goal": "达成每日目标的天数", "Top Project": "主要项目", "Most time this week": "本周耗时最多", "Focus Consistency (Last 6 Months)": "专注连贯性（近 6 个月）", "Less ·": "少 ·", "More": "多", "Time by Project (7d)": "按项目统计（7天）", "Time by Tag (7d)": "按标签统计（7天）", "No project data yet.": "暂无项目数据。", "No tag data yet.": "暂无标签数据。", "Weekly AI Reading": "每周 AI 分析", "Generate weekly reading": "生成每周分析", "Click the button to generate 3 practical recommendations based on your last 7 days.": "点击按钮，根据您过去 7 天的数据生成 3 条实用建议。", "Productivity & Monitor": "效率与监控", "Focus & Productivity": "专注与效率", "Hourly Rate (optional, 0 = hidden)": "时薪（可选，0 = 隐藏）", "Idle Timeout (minutes, 0 = off)": "空闲超时（分钟，0 = 关闭）", "Ignored Apps (comma separated)": "忽略的应用（逗号分隔）", "UI Sounds (Web Audio chimes)": "界面提示音", "SAVE SETTINGS": "保存设置", "+ Add": "+ 添加", "+ Add Color": "+ 添加颜色", "Tag Colors": "标签颜色", "Profile & Language": "个人资料与语言", "Your name": "你的名字", "Language": "语言", "Save Profile": "保存资料", "Preview Onboarding": "预览引导页", "Export & Import": "导出与导入", "Export your tracked time, activity reports, or restore a full JSON backup from one place.": "在此统一导出时间记录、活动报告或恢复 JSON 备份。", "Export Entries CSV": "导出记录 CSV", "Export Activity CSV": "导出活动 CSV", "Export Activity MD": "导出活动 MD", "Export JSON": "导出 JSON", "Import JSON": "导入 JSON", "Export Backup (JSON)": "导出备份 (JSON)", "Import Backup (JSON)": "导入备份 (JSON)", "Data & Danger Zone": "数据与危险区域", "Permanently clear all recorded activity logs. This action cannot be undone.": "永久清除所有已记录的活动日志，此操作无法撤销。", "Reset ALL Activity Data": "清除所有活动数据", "Productivity AI": "效率 AI", "Save locally": "本地保存", "Send": "发送", "Ask how your focus is going today, where most of your time went, or request practical suggestions.": "询问今天的专注情况、时间去向或获取实用建议。", "Analyze my day": "分析我的一天", "Where did I lose time?": "我在哪里浪费了时间？", "Focus plan": "专注计划", "Quick summary": "快速总结", "Analyze my day...": "分析我的一天...", "API Key (stored locally)": "API 密钥（仅本地保存）", "Model (auto default)": "模型（自动默认）", "Project name": "项目名称", "Select or type": "选择或输入", "Tag name (e.g. design)": "标签名（例如 design）", "e.g. Client call": "例如 客户电话", "Search or create tag...": "搜索或创建标签...", "Weekly Trend": "每周趋势", "Tracked vs. Active Work": "已记录 vs. 活跃工作", "Focus vs. Distraction by Hour": "每小时专注与分心对比", "Focus": "专注", "Distraction": "分心", "Previous week": "上周", "Tracker (Declared)": "计时器（已记录）", "Active Work (Apps)": "活跃工作（应用）", "AI Providers": "AI 提供商", "SAVE AI PROVIDER": "保存 AI 提供商", "Save AI Provider": "保存 AI 提供商", "Model": "模型", "design, call": "设计, 通话", "Focus Consistency (Last 30 Days)": "专注一致性（近30天）", "Search or create project...": "搜索或创建项目..."}, "ja": {"Tracker": "トラッカー", "Activity": "アクティビティ", "Insights": "インサイト", "Settings": "設定", "Today Focus": "今日の集中", "Idle": "待機中", "IDLE": "待機中", "FOCUSING": "集中中", "Welcome Back!": "おかえりなさい！", "What are you working on?": "今何に取り組んでいますか？", "Project": "プロジェクト", "Projects": "プロジェクト", "START": "開始", "STOP": "停止", "DISCARD": "破棄", "Daily Work Goal": "1日の集中目標", "Daily Work Goal (hours)": "1日の集中目標（時間）", "Start 25m": "25分開始", "Start 5m": "5分開始", "Reset": "リセット", "Filter by task, project or tag...": "タスク、プロジェクト、タグで検索...", "+ Manual Entry": "+ 手動追加", "Task": "タスク", "Tags (comma)": "タグ（カンマ区切り）", "Date": "日付", "Start": "開始", "End": "終了", "Cancel": "キャンセル", "ADD ENTRY": "追加", "This week": "今週", "Today": "今日", "Saved to data/entries.csv": "data/entries.csv に保存済み", "Week total:": "今週の合計：", "Day": "日", "Week": "週", "Month": "月", "Active time:": "アクティブ時間：", "Reset Day": "今日をリセット", "Tracker (Work)": "トラッカー（仕事）", "Activity: Work": "アクティビティ：仕事", "Activity: Personal": "アクティビティ：個人", "Focus Score": "集中スコア", "Apps": "アプリ", "Websites": "ウェブサイト", "Work": "仕事", "Personal": "個人", "Total in period:": "期間合計：", "Peak Focus Hour": "集中ピーク時間", "Last 7 days": "過去7日間", "Last 7 Days:": "過去7日間：", "Pomodoros": "ポモドーロ", "Completed this week": "今週の完了数", "Goal Days Hit": "目標達成日数", "Days meeting daily goal": "目標を達成した日数", "Top Project": "トッププロジェクト", "Most time this week": "今週最も時間を使った", "Focus Consistency (Last 6 Months)": "集中の継続性（過去6か月）", "Less ·": "少 ·", "More": "多", "Time by Project (7d)": "プロジェクト別時間（7日）", "Time by Tag (7d)": "タグ別時間（7日）", "No project data yet.": "プロジェクトデータはまだありません。", "No tag data yet.": "タグデータはまだありません。", "Weekly AI Reading": "週間 AI レポート", "Generate weekly reading": "週間レポートを生成", "Click the button to generate 3 practical recommendations based on your last 7 days.": "ボタンをクリックして、過去7日間のデータに基づく3つの実践的な提案を生成します。", "Productivity & Monitor": "生産性とモニター", "Focus & Productivity": "集中と生産性", "Hourly Rate (optional, 0 = hidden)": "時給（任意、0 = 非表示）", "Idle Timeout (minutes, 0 = off)": "アイドル判定（分、0 = オフ）", "Ignored Apps (comma separated)": "除外アプリ（カンマ区切り）", "UI Sounds (Web Audio chimes)": "UIサウンド", "SAVE SETTINGS": "設定を保存", "+ Add": "+ 追加", "+ Add Color": "+ 色を追加", "Tag Colors": "タグカラー", "Profile & Language": "プロフィールと言語", "Your name": "お名前", "Language": "言語", "Save Profile": "プロフィールを保存", "Preview Onboarding": "オンボーディングを見る", "Export & Import": "エクスポートとインポート", "Export your tracked time, activity reports, or restore a full JSON backup from one place.": "作業記録やアクティビティレポートの出力、JSONバックアップの復元をここで行えます。", "Export Entries CSV": "記録をCSV出力", "Export Activity CSV": "アクティビティCSV出力", "Export Activity MD": "アクティビティMD出力", "Export JSON": "JSON出力", "Import JSON": "JSON読込", "Export Backup (JSON)": "バックアップ出力 (JSON)", "Import Backup (JSON)": "バックアップ復元 (JSON)", "Data & Danger Zone": "データと危険エリア", "Permanently clear all recorded activity logs. This action cannot be undone.": "記録されたアクティビティログをすべて完全に削除します。元に戻せません。", "Reset ALL Activity Data": "すべてのデータを削除", "Productivity AI": "生産性 AI", "Save locally": "ローカル保存", "Send": "送信", "Ask how your focus is going today, where most of your time went, or request practical suggestions.": "今日の集中状況や時間の使い方について質問できます。", "Analyze my day": "今日を分析", "Where did I lose time?": "どこで時間を失った？", "Focus plan": "集中プラン", "Quick summary": "クイック要約", "Analyze my day...": "今日を分析...", "API Key (stored locally)": "APIキー（ローカル保存）", "Model (auto default)": "モデル（自動デフォルト）", "Project name": "プロジェクト名", "Select or type": "選択または入力", "Tag name (e.g. design)": "タグ名（例：design）", "e.g. Client call": "例：クライアント通話", "Search or create tag...": "タグを検索または作成...", "Weekly Trend": "週間トレンド", "Tracked vs. Active Work": "記録時間 vs. アクティブ作業", "Focus vs. Distraction by Hour": "時間帯別の集中と脱線", "Focus": "集中", "Distraction": "脱線", "Previous week": "先週", "Tracker (Declared)": "トラッカー（記録）", "Active Work (Apps)": "アクティブ作業（アプリ）", "AI Providers": "AI プロバイダー", "SAVE AI PROVIDER": "AI プロバイダーを保存", "Save AI Provider": "AI プロバイダーを保存", "Model": "モデル", "design, call": "デザイン, 通話", "Focus Consistency (Last 30 Days)": "集中の継続性（過去30日間）", "Search or create project...": "プロジェクトを検索または作成..."}};
       const EMPTY_I18N = {"en": "No entries yet. Type a task above and click <strong>START</strong>.", "pt": "Nenhuma entrada ainda. Digite uma tarefa acima e clique em <strong>INICIAR</strong>.", "es": "Aún no hay entradas. Escribe una tarea arriba y haz clic en <strong>INICIAR</strong>.", "fr": "Aucune entrée pour le moment. Saisissez une tâche ci-dessus et cliquez sur <strong>DÉMARRER</strong>.", "de": "Noch keine Einträge. Gib oben eine Aufgabe ein und klicke auf <strong>STARTEN</strong>.", "zh": "暂无记录。在上方输入任务并点击<strong>开始</strong>。", "ja": "まだ記録がありません。上にタスクを入力して<strong>開始</strong>をクリックしてください。"};
       const POMO_I18N = {"en": ["Focus", "Break"], "pt": ["Foco", "Pausa"], "es": ["Enfoque", "Descanso"], "fr": ["Focus", "Pause"], "de": ["Fokus", "Pause"], "zh": ["专注", "休息"], "ja": ["集中", "休憩"]};
       let i18nTimer = null;
@@ -6548,6 +7507,40 @@
       document.getElementById('set-user-lang')?.addEventListener('change', scheduleI18n);
       document.querySelectorAll('.tab-btn, .period-btn').forEach(b => b.addEventListener('click', scheduleI18n));
     })();
+
+    // Keyboard shortcuts: Cmd/Ctrl+Enter (Start/Stop), Cmd/Ctrl+1..4 (tabs), Ctrl+A (Select All)
+    document.addEventListener('keydown', (ev) => {
+      if (ev.ctrlKey && !ev.metaKey && !ev.altKey && (ev.key === 'a' || ev.key === 'A')) {
+        const el = document.activeElement;
+        if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && typeof el.select === 'function') {
+          ev.preventDefault();
+          el.select();
+          return;
+        }
+      }
+      if (!(ev.metaKey || ev.ctrlKey) || ev.altKey || ev.shiftKey) return;
+      if (ev.key === 'Enter') {
+        const btn = document.getElementById('toggle-btn');
+        if (btn) {
+          ev.preventDefault();
+          btn.click();
+        }
+        return;
+      }
+      const tabMap = {
+        '1': 'tab-tracker',
+        '2': 'tab-activity',
+        '3': 'tab-insights',
+        '4': 'tab-settings',
+      };
+      if (tabMap[ev.key]) {
+        const el = document.getElementById(tabMap[ev.key]);
+        if (el) {
+          ev.preventDefault();
+          el.click();
+        }
+      }
+    });
   </script>
 </body>
 </html>
