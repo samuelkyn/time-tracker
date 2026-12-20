@@ -405,9 +405,59 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         setupMenuBar()
     }
 
+    func makeMenuBarIcon() -> NSImage {
+        let size = NSSize(width: 18, height: 18)
+        let resPath = (resourceDirectory() as NSString).appendingPathComponent("logo.svg")
+        if let svgData = try? Data(contentsOf: URL(fileURLWithPath: resPath)),
+           let svgText = String(data: svgData, encoding: .utf8),
+           let dRange = svgText.range(of: #"d="([^"]+)""#, options: .regularExpression) {
+            let dAttr = String(svgText[dRange]).replacingOccurrences(of: "d=\"", with: "").replacingOccurrences(of: "\"", with: "")
+            let minX: CGFloat = 265.50
+            let minY: CGFloat = 99.14
+            let vbW: CGFloat = 672.34
+            let vbH: CGFloat = 667.67
+            let pad: CGFloat = 1.0
+            let scale = min((size.width - pad * 2) / vbW, (size.height - pad * 2) / vbH)
+            let offX = (size.width - vbW * scale) / 2.0 - minX * scale
+            let offY = (size.height - vbH * scale) / 2.0 - minY * scale
+            let img = NSImage(size: size, flipped: true) { _ in
+                NSColor.black.setFill()
+                let compound = NSBezierPath()
+                compound.windingRule = .evenOdd
+                let numRegex = try! NSRegularExpression(pattern: #"[-+]?\d*\.?\d+"#)
+                for part in dAttr.components(separatedBy: "M") {
+                    let trimmed = part.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if trimmed.isEmpty { continue }
+                    let cleaned = trimmed.replacingOccurrences(of: "Z", with: "").replacingOccurrences(of: "L", with: " ")
+                    let ns = cleaned as NSString
+                    let matches = numRegex.matches(in: cleaned, range: NSRange(location: 0, length: ns.length))
+                    if matches.count < 6 { continue }
+                    var pts: [NSPoint] = []
+                    for i in stride(from: 0, to: matches.count - 1, by: 2) {
+                        let x = CGFloat(Double(ns.substring(with: matches[i].range)) ?? 0) * scale + offX
+                        let y = CGFloat(Double(ns.substring(with: matches[i + 1].range)) ?? 0) * scale + offY
+                        pts.append(NSPoint(x: x, y: y))
+                    }
+                    compound.move(to: pts[0])
+                    for p in pts.dropFirst() { compound.line(to: p) }
+                    compound.close()
+                }
+                compound.fill()
+                return true
+            }
+            img.isTemplate = true
+            return img
+        }
+        let fallback = NSImage(size: size)
+        fallback.isTemplate = true
+        return fallback
+    }
+
     func setupMenuBar() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        statusItem.button?.title = "TT"
+        statusItem.button?.image = makeMenuBarIcon()
+        statusItem.button?.imagePosition = .imageLeading
+        statusItem.button?.title = ""
         let menu = NSMenu()
         menu.addItem(NSMenuItem(title: "Open Time Tracker", action: #selector(openWindow), keyEquivalent: "o"))
         menu.addItem(NSMenuItem(title: "Start / Stop Timer", action: #selector(toggleTimerFromMenu), keyEquivalent: "t"))
@@ -427,9 +477,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let h = elapsed / 3600
             let m = (elapsed % 3600) / 60
             let s = elapsed % 60
-            button.title = String(format: "● %02d:%02d:%02d", h, m, s)
+            button.title = String(format: " %02d:%02d:%02d", h, m, s)
         } else {
-            button.title = "TT"
+            button.title = ""
         }
     }
 
